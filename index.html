@@ -1100,6 +1100,125 @@ html[dir="rtl"] .page-title { letter-spacing: 0; }
   animation: spin 750ms linear infinite;
 }
 
+/* ---------- Grille 9 rubriques (maquette V2) ---------- */
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-block-start: var(--space-3);
+}
+@media (min-width: 640px) {
+  .care-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+}
+.care-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 92px;
+  padding: 14px 16px;
+  text-align: start;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition), transform 90ms ease;
+}
+.care-tile:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+.care-tile:active { transform: scale(0.985); }
+.care-tile-featured {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+.care-tile-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.care-tile-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.care-tile-featured .care-tile-ico {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.care-tile-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.care-tile-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+.care-tile-featured .care-tile-sub { color: var(--primary-text); opacity: 0.9; }
+
+.price-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 10px;
+}
+.price-choice {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--transition);
+}
+.price-choice:hover { background: var(--surface-2); }
+.price-choice[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-inline-start: auto;
+}
+.bottom-nav .nav-item { position: relative; }
+.bottom-nav .nav-badge {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: calc(50% - 26px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 0.68rem;
+  margin: 0;
+}
+
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes modalIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -2251,6 +2370,27 @@ const FR = {
   rubric_app: 'Appareils',
   rubric_cli: 'Clinique & chirurgie',
   rubric_para: 'Parapharmacie',
+  tile_grid_title: 'Quel soin voulez-vous ajouter ?',
+  tile_grid_sub: 'Choisissez une rubrique ou utilisez la recherche ci-dessus.',
+  tile_cons_sub: 'Généraliste, spécialiste…',
+  tile_med_sub: 'Ordonnance · 9 954 réf.',
+  tile_lab_sub: 'Prises de sang, bilans',
+  tile_img_sub: 'Radio, écho, scanner, IRM',
+  tile_dent_sub: 'Soins, prothèses',
+  tile_opt_sub: 'Monture, verres',
+  tile_app_sub: 'Auditif, orthèses…',
+  tile_cli_sub: 'Forfaits, chirurgie K',
+  tile_para_sub: 'Saisie libre (sans tarif)',
+  cons_simple_hint: 'Choisissez simplement le type de médecin.',
+  cons_other_btn: 'Autre type de consultation',
+  cons_back_simple: 'Retour aux deux choix simples',
+  spec_toggle: 'Préciser la spécialité (facultatif)',
+  spec_note: 'Uniquement pour retrouver votre dossier. Ce n’est pas un diagnostic.',
+  spec_none: 'Non renseignée',
+  other_amount: 'Autre montant',
+  manual_add_btn: 'Ajouter un soin non trouvé',
+  para_hint: 'Pas de catalogue détaillé de parapharmacie dans les tarifs publics. Saisie libre disponible.',
+  basket_btn: 'Voir mon dossier ({n})',
 
   // Calcul & fiche résultat
   paid_label: 'Prix payé (DH)',
@@ -2488,6 +2628,27 @@ const AR = {
   rubric_app: 'الأجهزة الطبية',
   rubric_cli: 'المصحة والجراحة',
   rubric_para: 'شبه الصيدلية',
+  tile_grid_title: 'أي علاج تريد إضافته؟',
+  tile_grid_sub: 'اختر فئة أو استعمل البحث أعلاه.',
+  tile_cons_sub: 'طبيب عام، مختص…',
+  tile_med_sub: 'وصفة · 9 954 مرجعا',
+  tile_lab_sub: 'تحاليل الدم والفحوصات',
+  tile_img_sub: 'راديو، إيكو، سكانير، IRM',
+  tile_dent_sub: 'علاجات، تركيبات',
+  tile_opt_sub: 'إطار وعدسات',
+  tile_app_sub: 'السمع، التقويم…',
+  tile_cli_sub: 'باقات وجراحة K',
+  tile_para_sub: 'إدخال يدوي (بدون تعريفة)',
+  cons_simple_hint: 'اختر بكل بساطة نوع الطبيب.',
+  cons_other_btn: 'نوع آخر من الاستشارة',
+  cons_back_simple: 'العودة إلى الخيارين البسيطين',
+  spec_toggle: 'تحديد التخصص (اختياري)',
+  spec_note: 'فقط لتسهيل العثور على ملفك. هذا ليس تشخيصا طبيا.',
+  spec_none: 'غير محدد',
+  other_amount: 'مبلغ آخر',
+  manual_add_btn: 'إضافة علاج غير موجود في اللائحة',
+  para_hint: 'لا توجد لائحة مفصلة لشبه الصيدلية في التعريفات العمومية. يمكنك الإدخال يدويا.',
+  basket_btn: 'عرض ملفي ({n})',
 
   paid_label: 'الثمن المدفوع (درهم)',
   paid_ppv: 'الثمن الرسمي',
@@ -2718,6 +2879,27 @@ const EN = {
   rubric_app: 'Devices',
   rubric_cli: 'Clinic & surgery',
   rubric_para: 'Parapharmacy',
+  tile_grid_title: 'Which care do you want to add?',
+  tile_grid_sub: 'Pick a category or use the search bar above.',
+  tile_cons_sub: 'GP, specialist…',
+  tile_med_sub: 'Rx · 9,954 entries',
+  tile_lab_sub: 'Blood tests, panels',
+  tile_img_sub: 'X-ray, ultrasound, CT, MRI',
+  tile_dent_sub: 'Care, prosthetics',
+  tile_opt_sub: 'Frame, lenses',
+  tile_app_sub: 'Hearing aids, braces…',
+  tile_cli_sub: 'Bundles, surgery K',
+  tile_para_sub: 'Manual entry (no tariff)',
+  cons_simple_hint: 'Simply choose the type of doctor.',
+  cons_other_btn: 'Other consultation type',
+  cons_back_simple: 'Back to the two simple choices',
+  spec_toggle: 'Specify specialty (optional)',
+  spec_note: 'Only to help find your dossier later. This is not a diagnosis.',
+  spec_none: 'Not specified',
+  other_amount: 'Other amount',
+  manual_add_btn: 'Add an item not listed',
+  para_hint: 'No detailed parapharmacy list in public tariffs. Manual entry is available.',
+  basket_btn: 'View my dossier ({n})',
 
   paid_label: 'Price paid (DH)',
   paid_ppv: 'Official PPV',
@@ -3124,13 +3306,47 @@ return { h, icon, showToast, openModal };
 })();
 
 const __M_views_simulator_js = (() => {
-/* Vue Simulateur : recherche instantanée 100 % locale sur les 9 rubriques,
-   calcul en direct, équivalents moins chers, tiroir « Pourquoi ce montant ? »
-   et ajout en un clic à un dossier de soins. */
+/* Vue Simulateur v2 : fusion des forces v2 (calcul réel, phonétique arabe, équivalents,
+   tiroir « Pourquoi ce montant ? ») et des meilleurs choix UX de la maquette 15 écrans :
+   - grille visuelle 9 rubriques en 1 tap
+   - consultations simplifiées (généraliste / spécialiste + « Autre type »)
+   - montants rapides 200–400 DH + « Autre montant »
+   - spécialité facultative (20 spécialités) pour retrouver son dossier
+   - ajout manuel rapide pour parapharmacie / soins absents du catalogue */
 
 const { h, icon, openModal, showToast } = __M_core_dom_js;
-const { parseNumber, formatMoney, formatPct, round2 } = __M_core_numbers_js;
-const { searchActs } = __M_core_search_js;
+const { parseNumber, formatMoney, formatPct, formatDate, round2 } = __M_core_numbers_js;
+const { searchActs, norm } = __M_core_search_js;
+const SPECS = [
+  'Médecine générale', 'Pédiatrie', 'Gynécologie-obstétrique', 'Cardiologie',
+  'Dermatologie-vénéréologie', 'Oto-rhino-laryngologie (ORL)', 'Ophtalmologie',
+  'Chirurgie dentaire', 'Rhumatologie', 'Gastro-entérologie', 'Psychiatrie',
+  'Pneumologie', 'Endocrinologie-diabétologie', 'Neurologie', 'Urologie',
+  'Néphrologie', 'Traumatologie-orthopédie', 'Chirurgie générale',
+  'Médecine interne', 'Oncologie',
+];
+
+function defaultSpecialty(title) {
+  const n = norm(title);
+  if (n.includes('generaliste')) return 'Médecine générale';
+  if (n.includes('cardiologue')) return 'Cardiologie';
+  if (n.includes('psychiatre')) return 'Psychiatrie';
+  return '';
+}
+
+function autoDossierTitle(dossier, t, lang) {
+  if (dossier.nom) return dossier.nom;
+  const lines = dossier.lignes || [];
+  const specs = [...new Set(lines.filter((x) => x.ty === 'cons' && x.specialty).map((x) => x.specialty))];
+  if (specs.length) return specs.slice(0, 2).join(' / ') + (specs.length > 2 ? ' +' : '');
+  const cons = lines.find((x) => x.ty === 'cons');
+  if (cons) return cons.nom;
+  const types = [...new Set(lines.map((x) => x.ty))];
+  if (types.length === 1) return t(`rubric_${types[0]}`);
+  if (types.length > 1) return `${t(`rubric_${types[0]}`)} +`;
+  return formatDate(dossier.cree, lang);
+}
+
 function renderRegimeBar(ctx, onChange) {
   const { t, meta, setMeta } = ctx;
   const regimes = [
@@ -3142,7 +3358,7 @@ function renderRegimeBar(ctx, onChange) {
     ? [[0.9, '90 %'], [1.0, '100 %']]
     : [[0.77, '77 %'], [0.85, '85 %'], [0.9, '90 %'], [1.0, '100 %']];
 
-  const bar = h('section', { class: 'card regime-bar', 'aria-label': t('regime_label') }, [
+  return h('section', { class: 'card regime-bar', 'aria-label': t('regime_label') }, [
     h('div', { class: 'regime-top' }, [
       h('span', { class: 'label', text: t('regime_label') }),
       h('div', { class: 'pill-group', role: 'group', 'aria-label': t('regime_label') }, regimes.map(([id, label]) =>
@@ -3166,8 +3382,7 @@ function renderRegimeBar(ctx, onChange) {
             checked: meta.chronique,
             onchange: async (e) => {
               const checked = e.target.checked;
-              const defRate = meta.regime === 'cnops' ? 0.9 : 0.9;
-              await setMeta({ chronique: checked, tauxChron: checked ? (meta.tauxChron ?? defRate) : null });
+              await setMeta({ chronique: checked, tauxChron: checked ? (meta.tauxChron ?? 0.9) : null });
               onChange();
             },
           }),
@@ -3208,14 +3423,11 @@ function renderRegimeBar(ctx, onChange) {
         : null,
     ]),
   ]);
-
-  return bar;
 }
 
 function sourceBadge(t, src, remb) {
   if (remb === false) return h('span', { class: 'badge badge-danger', text: src === '2014' ? `${t('not_reimbursable')} (2014)` : t('not_reimbursable') });
-  if (src === 'guide') return h('span', { class: 'badge badge-ok', text: t('reimbursable') });
-  if (src === 'guide-large') return h('span', { class: 'badge badge-ok', text: t('reimbursable') });
+  if (src === 'guide' || src === 'guide-large') return h('span', { class: 'badge badge-ok', text: t('reimbursable') });
   if (src === '2014' && remb === true) return h('span', { class: 'badge badge-ok', text: `${t('reimbursable')} (2014)` });
   if (src === 'approx') return h('span', { class: 'badge badge-warn', text: t('approx_badge') });
   return h('span', { class: 'badge badge-neutral', text: t('unknown_rate') });
@@ -3308,7 +3520,7 @@ function openAddToDossierModal(ctx, linePayload) {
             },
           }, [
             h('div', { class: 'result-main' }, [
-              h('div', { class: 'result-name', text: d.nom || t('dos_open') }),
+              h('div', { class: 'result-name', text: autoDossierTitle(d, t, lang) }),
               h('div', { class: 'result-meta', text: t('dos_lines', { n: d.lignes.length }) }),
             ]),
             icon('plus', 18),
@@ -3341,27 +3553,44 @@ function openAddToDossierModal(ctx, linePayload) {
 }
 
 function renderSimulator(ctx) {
-  const { t, lang, calc, catalogue, actsByRubric, ref, meta, consumeSimSelection } = ctx;
+  const { t, lang, calc, catalogue, actsByRubric, ref, meta, dossiers, navigate, consumeSimSelection } = ctx;
   const wrap = h('div');
 
   let rubric = 'all';
   let query = '';
+  let advancedCons = false;
   let selected = consumeSimSelection?.() || null;
   let customPrice = selected?.ppv ?? selected?.tnr ?? null;
+  let selectedSpecialty = selected ? defaultSpecialty(selected.title) : '';
   let optState = { monture: true, typeVerre: 'simple', corrIdx: 0, nombreVerres: 1 };
   let hopitalPublic = false;
   let compRate = null;
 
+  const basketCount = dossiers.filter((d) => !d.clos).reduce((sum, d) => sum + (d.lignes?.length || 0), 0);
+
   const RUBRICS = [
     ['all', 'rubric_all'],
-    ['med', 'rubric_med'],
     ['cons', 'rubric_cons'],
+    ['med', 'rubric_med'],
     ['lab', 'rubric_lab'],
     ['img', 'rubric_img'],
     ['dent', 'rubric_dent'],
     ['opt', 'rubric_opt'],
     ['app', 'rubric_app'],
     ['cli', 'rubric_cli'],
+    ['para', 'rubric_para'],
+  ];
+
+  const TILES = [
+    ['cons', 'stetho', 'rubric_cons', 'tile_cons_sub', true],
+    ['med', 'pill', 'rubric_med', 'tile_med_sub', false],
+    ['lab', 'flask', 'rubric_lab', 'tile_lab_sub', false],
+    ['img', 'scan', 'rubric_img', 'tile_img_sub', false],
+    ['dent', 'tooth', 'rubric_dent', 'tile_dent_sub', false],
+    ['opt', 'glasses', 'rubric_opt', 'tile_opt_sub', false],
+    ['app', 'accessibility', 'rubric_app', 'tile_app_sub', false],
+    ['cli', 'hospital', 'rubric_cli', 'tile_cli_sub', false],
+    ['para', 'sparkles', 'rubric_para', 'tile_para_sub', false],
   ];
 
   const resultsHost = h('div');
@@ -3376,6 +3605,34 @@ function renderSimulator(ctx) {
     placeholder: t('search_placeholder'),
     'aria-label': t('search_placeholder'),
   });
+
+  function openManualModal(prefill = '') {
+    const lbl = h('input', { class: 'input', type: 'text', value: prefill, placeholder: t('dos_free_label') });
+    const pr = h('input', { class: 'input', type: 'text', inputmode: 'decimal', placeholder: '0' });
+    const modal = openModal({
+      title: t('manual_add_btn'),
+      closeLabel: t('close'),
+      body: h('div', { class: 'stack' }, [
+        h('div', { class: 'field' }, [h('label', { class: 'label', text: t('dos_free_label') }), lbl]),
+        h('div', { class: 'field' }, [h('label', { class: 'label', text: t('paid_label') }), pr]),
+      ]),
+      footer: [
+        h('button', { type: 'button', class: 'btn', text: t('cancel'), onclick: () => modal.close() }),
+        h('button', {
+          type: 'button',
+          class: 'btn btn-primary',
+          text: t('add_to_dossier'),
+          onclick: () => {
+            const name = lbl.value.trim();
+            const price = parseNumber(pr.value, { max: 500000 }) ?? 0;
+            if (!name) return;
+            modal.close({ restoreFocus: false });
+            openAddToDossierModal(ctx, { ty: rubric === 'all' ? 'para' : rubric, nom: name, prix: price, tnr: null });
+          },
+        }),
+      ],
+    });
+  }
 
   function computeSelected(item) {
     if (!item) return null;
@@ -3424,8 +3681,8 @@ function renderSimulator(ctx) {
     calcHost.replaceChildren();
     if (!selected) return;
 
-    const r = computeSelected(selected);
     const isMed = selected.kind === 'med';
+    const isCons = selected.kind === 'cons';
     const isOpt = selected.kind === 'opt' && selected.raw?.choix === 'lunettes';
     const isHosp = selected.actType === 'hospitalisation';
 
@@ -3439,9 +3696,18 @@ function renderSimulator(ctx) {
       'aria-label': t('paid_label'),
       oninput: (e) => {
         customPrice = parseNumber(e.target.value, { max: 500000 });
+        syncPriceButtons();
         updateMetricsOnly();
       },
     });
+
+    const consChoices = [200, 250, 300, 350, 400];
+    const priceBtnEls = [];
+    const syncPriceButtons = () => {
+      for (const { btn, val } of priceBtnEls) {
+        btn.setAttribute('aria-pressed', String(customPrice !== null && customPrice === val));
+      }
+    };
 
     const metricsHost = h('div');
     const compOut = h('p', { class: 'hint', style: 'margin:8px 0 0;font-weight:600;' });
@@ -3477,7 +3743,6 @@ function renderSimulator(ctx) {
 
     updateMetricsOnly();
 
-    // Équivalent moins cher strictement sur même voie & boîte
     let cheaperBanner = null;
     if (isMed) {
       const group = catalogue.groupOf(selected.raw);
@@ -3506,23 +3771,49 @@ function renderSimulator(ctx) {
       }
     }
 
-    // Presets de prix courants pour consultations
-    const priceChips = selected.kind === 'cons'
-      ? [100, 150, 200, 250, 300, 400]
-      : (isMed && selected.ppv ? [selected.ppv] : []);
+    const consPriceBar = isCons
+      ? h('div', { class: 'price-choices', role: 'group', 'aria-label': t('paid_label') }, [
+        ...consChoices.map((v) => {
+          const btn = h('button', {
+            type: 'button',
+            class: 'price-choice',
+            'aria-pressed': String(customPrice === v),
+            text: formatMoney(v, lang),
+            onclick: () => {
+              customPrice = v;
+              priceInput.value = String(v);
+              syncPriceButtons();
+              updateMetricsOnly();
+            },
+          });
+          priceBtnEls.push({ btn, val: v });
+          return btn;
+        }),
+        h('button', {
+          type: 'button',
+          class: 'price-choice',
+          text: t('other_amount'),
+          onclick: () => {
+            customPrice = null;
+            priceInput.value = '';
+            syncPriceButtons();
+            updateMetricsOnly();
+            priceInput.focus();
+          },
+        }),
+      ])
+      : null;
 
     calcHost.appendChild(h('article', { class: 'calc-card', 'aria-live': 'polite' }, [
       h('div', { class: 'calc-header' }, [
         h('div', null, [
           h('h2', { class: 'calc-title' }, [
-            selected.kind === 'med'
-              ? h('bdi', { lang: 'fr', text: selected.title })
-              : document.createTextNode(selected.title),
+            isMed ? h('bdi', { lang: 'fr', text: selected.title }) : document.createTextNode(selected.title),
           ]),
           h('div', { class: 'result-meta', style: 'margin-block-start:6px;' }, [
             selected.sub ? h('span', { text: selected.sub }) : null,
-            selected.kind === 'med' ? sourceBadge(t, selected.raw.src, selected.raw.remboursable) : h('span', { class: 'badge badge-neutral', text: t('src_tnr') }),
-            selected.kind === 'med' && selected.raw.type
+            isMed ? sourceBadge(t, selected.raw.src, selected.raw.remboursable) : h('span', { class: 'badge badge-neutral', text: t('src_tnr') }),
+            isMed && selected.raw.type
               ? h('span', { class: 'badge badge-neutral', text: selected.raw.type === 'original' ? t('original') : t('generic') })
               : null,
           ]),
@@ -3534,6 +3825,22 @@ function renderSimulator(ctx) {
           onclick: () => { selected = null; renderSelectedPanel(); },
         }, [icon('close', 20)]),
       ]),
+
+      // Spécialité facultative pour consultations (maquette V2)
+      isCons ? h('details', { style: 'margin-block-end:14px;', open: Boolean(selectedSpecialty) }, [
+        h('summary', { class: 'label', style: 'cursor:pointer;min-height:40px;display:flex;align-items:center;', text: t('spec_toggle') }),
+        h('div', { class: 'stack', style: 'padding-block-start:6px;' }, [
+          h('span', { class: 'hint', text: t('spec_note') }),
+          h('select', {
+            class: 'select',
+            'aria-label': t('spec_toggle'),
+            onchange: (e) => { selectedSpecialty = e.target.value; },
+          }, [
+            h('option', { value: '', text: t('spec_none'), selected: !selectedSpecialty }),
+            ...SPECS.map((sp) => h('option', { value: sp, text: sp, selected: selectedSpecialty === sp })),
+          ]),
+        ]),
+      ]) : null,
 
       // Options optique
       isOpt ? h('div', { class: 'card-soft stack', style: 'margin-block-end:14px;' }, [
@@ -3597,20 +3904,22 @@ function renderSimulator(ctx) {
 
       h('div', { class: 'field' }, [
         h('label', { class: 'label', for: 'sim-price-input', text: t('paid_label') }),
+        consPriceBar,
         h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;' }, [
           h('div', { style: 'flex:1;min-width:140px;max-width:220px;' }, [priceInput]),
-          priceChips.map((p) => h('button', {
-            type: 'button',
-            class: 'quick-chip',
-            text: formatMoney(p, lang),
-            onclick: () => { customPrice = p; priceInput.value = String(p); updateMetricsOnly(); },
-          })),
+          isMed && selected.ppv
+            ? h('button', {
+              type: 'button',
+              class: 'quick-chip',
+              text: `${t('paid_ppv')} : ${formatMoney(selected.ppv, lang)}`,
+              onclick: () => { customPrice = selected.ppv; priceInput.value = String(selected.ppv); updateMetricsOnly(); },
+            })
+            : null,
         ]),
       ]),
 
       metricsHost,
 
-      // Complémentaire mutuelle / assurance
       h('details', { style: 'margin-block:12px;' }, [
         h('summary', { class: 'label', style: 'cursor:pointer;min-height:36px;display:flex;align-items:center;', text: t('comp_title') }),
         h('div', { style: 'padding-block-start:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;' }, [
@@ -3637,10 +3946,11 @@ function renderSimulator(ctx) {
           type: 'button',
           class: 'btn btn-primary',
           onclick: () => openAddToDossierModal(ctx, {
-            ty: selected.kind === 'med' ? 'med' : selected.kind,
+            ty: isMed ? 'med' : selected.kind,
             nom: selected.title,
-            sub: selected.sub || '',
-            medId: selected.kind === 'med' ? selected.raw.id : null,
+            sub: selectedSpecialty || selected.sub || '',
+            specialty: isCons ? selectedSpecialty : '',
+            medId: isMed ? selected.raw.id : null,
             prix: customPrice ?? 0,
             tnr: selected.tnr ?? null,
             actType: selected.actType || 'ambulatoire',
@@ -3675,21 +3985,71 @@ function renderSimulator(ctx) {
   function renderResults() {
     resultsHost.replaceChildren();
     const q = query.trim();
+
+    // Vue d'accueil enrichie (maquette V2) : grille visuelle des 9 rubriques + recherches rapides
     if (!q && rubric === 'all') {
-      const chips = ['Doliprane 1000', 'Augmentin 1g', 'دوليبران', 'Glycémie', 'Radio thorax', 'Détartrage', 'Lunettes'];
-      resultsHost.appendChild(h('div', { class: 'quick-chips' }, [
-        h('span', { class: 'hint', text: t('search_quick') + ' :' }),
-        chips.map((c) => h('button', {
+      const chips = ['Doliprane 1000', 'Augmentin 1g', 'دوليبران', 'Glycémie', 'Radio thorax', 'Détartrage'];
+      resultsHost.appendChild(h('div', { style: 'margin-block-start:16px;' }, [
+        h('div', { class: 'quick-chips', style: 'margin-block-start:0;' }, [
+          h('span', { class: 'hint', text: t('search_quick') + ' :' }),
+          chips.map((c) => h('button', {
+            type: 'button',
+            class: 'quick-chip',
+            text: c,
+            onclick: () => {
+              query = c;
+              searchInput.value = c;
+              renderResults();
+              searchInput.focus();
+            },
+          })),
+        ]),
+        h('h2', { class: 'section-title', text: t('tile_grid_title') }),
+        h('p', { class: 'hint', style: 'margin:0 0 8px;', text: t('tile_grid_sub') }),
+        h('div', { class: 'care-grid' }, TILES.map(([id, ico, titleKey, subKey, featured]) =>
+          h('button', {
+            type: 'button',
+            class: `care-tile${featured ? ' care-tile-featured' : ''}`,
+            onclick: () => {
+              rubric = id;
+              advancedCons = false;
+              renderRubrics();
+              renderResults();
+            },
+          }, [
+            h('div', { class: 'care-tile-top' }, [
+              h('span', { class: 'care-tile-ico' }, [icon(ico, 18)]),
+              h('span', { class: 'hint', text: lang === 'ar' ? '‹' : '›', style: 'font-size:1.2rem;font-weight:700;', 'aria-hidden': 'true' }),
+            ]),
+            h('div', null, [
+              h('div', { class: 'care-tile-title', text: t(titleKey) }),
+              h('div', { class: 'care-tile-sub', text: t(subKey) }),
+            ]),
+          ])
+        )),
+        basketCount > 0
+          ? h('div', { style: 'margin-block-start:16px;' }, [
+            h('button', {
+              type: 'button',
+              class: 'btn',
+              onclick: () => navigate('dossiers'),
+            }, [icon('folder', 18), document.createTextNode(t('basket_btn', { n: basketCount }))]),
+          ])
+          : null,
+      ]));
+      return;
+    }
+
+    // Parapharmacie : saisie libre immédiate
+    if (rubric === 'para') {
+      resultsHost.appendChild(h('div', { class: 'card-soft stack', style: 'margin-block-start:14px;' }, [
+        h('p', { class: 'hint', style: 'margin:0;', text: t('para_hint') }),
+        h('button', {
           type: 'button',
-          class: 'quick-chip',
-          text: c,
-          onclick: () => {
-            query = c;
-            searchInput.value = c;
-            renderResults();
-            searchInput.focus();
-          },
-        })),
+          class: 'btn btn-primary',
+          style: 'align-self:flex-start;',
+          onclick: () => openManualModal(q),
+        }, [icon('plus', 18), document.createTextNode(t('manual_add_btn'))]),
       ]));
       return;
     }
@@ -3712,14 +4072,22 @@ function renderSimulator(ctx) {
 
     for (const rub of actRubrics) {
       const pool = actsByRubric[rub] || [];
-      const found = q ? searchActs(pool, q, { limit: rubric === 'all' ? 6 : 30 }) : pool.slice(0, 20);
+      let found;
+      if (rub === 'cons' && !q && !advancedCons) {
+        // Maquette V2 : 2 choix simples d'abord (Généraliste / Spécialiste)
+        found = pool.filter((a) => a.raw?.code === 'C' || a.raw?.code === 'Cs');
+      } else {
+        found = q ? searchActs(pool, q, { limit: rubric === 'all' ? 6 : 30 }) : pool.slice(0, 20);
+      }
       for (const a of found) items.push(a);
     }
 
+    if (rubric === 'cons' && !q && !advancedCons) {
+      resultsHost.appendChild(h('p', { class: 'hint', style: 'margin:12px 0 0;', text: t('cons_simple_hint') }));
+    }
     if (note) {
       resultsHost.appendChild(h('p', { class: 'hint', style: 'margin:10px 0 0;color:var(--ok);font-weight:600;', text: note }));
     }
-
     if (suggestions.length && !items.length) {
       resultsHost.appendChild(h('div', { class: 'quick-chips' }, [
         h('span', { class: 'hint', text: t('search_didyoumean') + ' :' }),
@@ -3733,7 +4101,14 @@ function renderSimulator(ctx) {
     }
 
     if (!items.length) {
-      resultsHost.appendChild(h('div', { class: 'empty-state', text: t('search_empty') }));
+      resultsHost.appendChild(h('div', { class: 'empty-state stack', style: 'align-items:center;' }, [
+        h('span', { text: t('search_empty') }),
+        h('button', {
+          type: 'button',
+          class: 'btn',
+          onclick: () => openManualModal(q),
+        }, [icon('plus', 16), document.createTextNode(t('manual_add_btn'))]),
+      ]));
       return;
     }
 
@@ -3770,16 +4145,15 @@ function renderSimulator(ctx) {
         dataset: { selected: selected?.id === item.id ? 'true' : 'false' },
         onclick: () => {
           selected = item;
-          customPrice = item.kind === 'med' ? item.ppv : (item.kind === 'cons' ? (item.raw.code === 'Cs' ? 250 : 150) : item.tnr);
+          selectedSpecialty = item.kind === 'cons' ? defaultSpecialty(item.title) : '';
+          customPrice = item.kind === 'med' ? item.ppv : (item.kind === 'cons' ? (item.raw.code === 'Cs' ? 300 : 200) : item.tnr);
           renderSelectedPanel();
           calcHost.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         },
       }, [
         h('div', { class: 'result-main' }, [
           h('div', { class: 'result-name' }, [
-            item.kind === 'med'
-              ? h('bdi', { lang: 'fr', text: item.title })
-              : document.createTextNode(item.title),
+            item.kind === 'med' ? h('bdi', { lang: 'fr', text: item.title }) : document.createTextNode(item.title),
           ]),
           h('div', { class: 'result-meta' }, [
             item.kind === 'med' ? sourceBadge(t, item.raw.src, item.raw.remboursable) : h('span', { class: 'badge badge-neutral', text: t(`rubric_${item.kind}`) }),
@@ -3801,6 +4175,22 @@ function renderSimulator(ctx) {
       ]));
     }
     resultsHost.appendChild(listEl);
+
+    resultsHost.appendChild(h('div', { class: 'btn-row', style: 'margin-block-start:12px;' }, [
+      rubric === 'cons' && !q
+        ? h('button', {
+          type: 'button',
+          class: 'btn btn-sm',
+          text: advancedCons ? t('cons_back_simple') : t('cons_other_btn'),
+          onclick: () => { advancedCons = !advancedCons; renderResults(); },
+        })
+        : null,
+      h('button', {
+        type: 'button',
+        class: 'btn btn-sm btn-ghost',
+        onclick: () => openManualModal(q),
+      }, [icon('plus', 15), document.createTextNode(t('manual_add_btn'))]),
+    ]));
   }
 
   function refreshRegime() {
@@ -3828,6 +4218,7 @@ function renderSimulator(ctx) {
         text: t(key),
         onclick: () => {
           rubric = id;
+          advancedCons = false;
           renderRubrics();
           renderResults();
         },
@@ -3872,7 +4263,7 @@ function renderSimulator(ctx) {
   return wrap;
 }
 
-return { renderRegimeBar, sourceBadge, ruleLabel, openWhyDrawer, openAddToDossierModal, renderSimulator };
+return { autoDossierTitle, renderRegimeBar, sourceBadge, ruleLabel, openWhyDrawer, openAddToDossierModal, renderSimulator };
 })();
 
 const __M_views_dossiers_js = (() => {
@@ -3883,7 +4274,7 @@ const __M_views_dossiers_js = (() => {
 const { h, icon, openModal, showToast } = __M_core_dom_js;
 const { parseNumber, formatMoney, formatDate, formatPct } = __M_core_numbers_js;
 const { newId } = __M_core_storage_js;
-const { sourceBadge } = __M_views_simulator_js;
+const { sourceBadge, autoDossierTitle } = __M_views_simulator_js;
 function computeLine(ctx, line, dossier) {
   const { calc, catalogue, ref, meta } = ctx;
   if (dossier.clos && line.fig) return line.fig;
@@ -3995,7 +4386,7 @@ function renderDossiersList(ctx) {
         style: 'flex:1;min-width:0;text-decoration:none;color:inherit;',
       }, [
         h('div', { style: 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;' }, [
-          h('strong', { style: 'font-size:1rem;', text: d.nom || formatDate(d.cree, lang) }),
+          h('strong', { style: 'font-size:1rem;', text: autoDossierTitle(d, t, lang) }),
           h('span', { class: d.clos ? 'badge badge-ok' : 'badge badge-neutral', text: d.clos ? t('dos_closed') : t('dos_open') }),
         ]),
         h('div', { class: 'result-meta', style: 'margin-block-start:4px;' }, [
@@ -4143,7 +4534,7 @@ function renderDossierDetail(ctx, id) {
           onclick: () => navigate('dossiers'),
         }, [icon('arrowBack', 18)]),
         h('div', null, [
-          h('h1', { class: 'page-title', style: 'margin:0;font-size:1.45rem;', text: dossier.nom || formatDate(dossier.cree, lang) }),
+          h('h1', { class: 'page-title', style: 'margin:0;font-size:1.45rem;', text: autoDossierTitle(dossier, t, lang) }),
           h('div', { class: 'result-meta' }, [
             h('span', { class: dossier.clos ? 'badge badge-ok' : 'badge badge-neutral', text: dossier.clos ? t('dos_closed') : t('dos_open') }),
             h('span', { text: formatDate(dossier.cree, lang) }),
@@ -5600,6 +5991,8 @@ function render() {
   else if (page === 'medecin') view = renderMedecin(ctx);
   else view = renderSettings(ctx);
 
+  const basketCount = state.dossiers.filter((d) => !d.clos).reduce((sum, d) => sum + (d.lignes?.length || 0), 0);
+
   const navLinks = () => NAV.map(([id, ico, key]) =>
     h('a', {
       href: `#${id}`,
@@ -5608,6 +6001,9 @@ function render() {
     }, [
       h('span', { class: 'nav-ico' }, [icon(ico, 20)]),
       h('span', { text: t(key) }),
+      id === 'dossiers' && basketCount > 0
+        ? h('span', { class: 'nav-badge', text: String(basketCount), 'aria-label': t('dos_lines', { n: basketCount }) })
+        : null,
     ])
   );
 
