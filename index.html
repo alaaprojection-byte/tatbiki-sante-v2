@@ -1284,6 +1284,674 @@ html[dir="rtl"] .page-title { letter-spacing: 0; }
 }
 
   </style>
+<style id="pv2-styles">
+/* === PATIENT V2 (maquettes validées 29/12) — Charte Émeraude === */
+:root, [data-theme="emeraude"], body.pv2-active {
+  --pv-bg: #F1F7F3;
+  --pv-card: #FFFFFF;
+  --pv-ink: #0E2A20;
+  --pv-ink2: #2E5A4A;
+  --pv-line: #CFE3D8;
+  --pv-accent: #0F6B4F;
+  --pv-accent-dark: #0A523C;
+  --pv-on: #FFFFFF;
+  --pv-soft: #DDEEE4;
+  --pv-med: #C3E0D0;
+  --pv-ok-bg: #DCEBDD;
+  --pv-ok: #2F6B3A;
+  --pv-ok-box: #EEF5EE;
+  --pv-no-bg: #F6D5CB;
+  --pv-no: #A33A1E;
+  --pv-no-box: #FBEDE8;
+}
+
+.pv2-root {
+  min-height: 100dvh;
+  background: var(--pv-bg);
+  color: var(--pv-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  display: flex;
+  flex-direction: column;
+  max-width: 520px;
+  margin: 0 auto;
+  box-shadow: 0 0 36px rgba(14, 42, 32, 0.08);
+  position: relative;
+}
+@media (max-width: 540px) {
+  .pv2-root { max-width: 100%; box-shadow: none; }
+}
+body.pv2-body {
+  background: #E4EFE8 !important;
+  color: var(--pv-ink) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (max-width: 540px) {
+  body.pv2-body { background: var(--pv-bg) !important; }
+}
+body.pv2-body #app-shell {
+  display: block !important;
+  min-height: 100dvh !important;
+  padding: 0 !important;
+}
+
+/* Header */
+.pv2-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--pv-card);
+  border-bottom: 1px solid var(--pv-line);
+}
+.pv2-menu-btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--pv-ink);
+  font-size: 24px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+.pv2-menu-btn:hover, .pv2-menu-btn:active { background: var(--pv-soft); }
+.pv2-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--pv-accent);
+  color: var(--pv-on);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 19px;
+  flex: none;
+  border: 0;
+  cursor: pointer;
+}
+.pv2-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.pv2-brand {
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--pv-ink);
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.pv2-org-btn {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 9px;
+  border-radius: 14px;
+  background: var(--pv-ok-bg);
+  color: var(--pv-ok);
+  border: 1px solid var(--pv-ok);
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 32px;
+}
+.pv2-lang-btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1.5px solid var(--pv-line);
+  background: var(--pv-card);
+  color: var(--pv-ink);
+  border-radius: 18px;
+  padding: 6px 12px;
+  min-height: 38px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: none;
+}
+.pv2-lang-btn:hover { border-color: var(--pv-accent); background: var(--pv-soft); }
+
+/* Main content */
+.pv2-main {
+  flex: 1;
+  padding: 14px 14px 96px;
+  overflow-x: hidden;
+}
+
+/* Title row */
+.pv2-ti {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 4px 0 10px;
+  color: var(--pv-ink);
+  line-height: 1.2;
+}
+.pv2-ti-ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--pv-med);
+  color: var(--pv-ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.pv2-ti-ico svg { width: 28px; height: 28px; }
+.pv2-aide {
+  color: var(--pv-ink2);
+  font-size: 14.5px;
+  margin: 4px 2px 10px;
+  line-height: 1.4;
+}
+.pv2-note {
+  color: var(--pv-ink2);
+  font-size: 12.5px;
+  margin: 10px 2px 4px;
+  line-height: 1.45;
+}
+
+/* Home 2 big buttons */
+.pv2-big {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--pv-card);
+  color: var(--pv-ink);
+  border: 2px solid var(--pv-accent);
+  border-radius: 22px;
+  padding: 20px 16px;
+  margin: 14px 0;
+  min-height: 132px;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+.pv2-big:active { transform: scale(0.98); }
+.pv2-big svg { width: 52px; height: 52px; flex: none; }
+.pv2-big b { display: block; font-size: 21px; line-height: 1.2; }
+.pv2-big small { display: block; font-size: 14.5px; color: var(--pv-ink2); margin-top: 5px; line-height: 1.35; }
+.pv2-big.primary {
+  background: var(--pv-accent);
+  color: var(--pv-on);
+}
+.pv2-big.primary small { color: rgba(255, 255, 255, 0.92); }
+
+/* Green "Mon dossier" summary box on entry screens */
+.pv2-dos-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--pv-ok);
+  margin: 0 2px 4px;
+}
+.pv2-rl {
+  border: 2px solid var(--pv-ok);
+  border-radius: 14px;
+  padding: 4px 12px;
+  margin: 0 0 14px;
+  background: var(--pv-card);
+  font-size: 15px;
+}
+.pv2-rl-row {
+  padding: 9px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.pv2-rl-row + .pv2-rl-row { border-top: 1px solid var(--pv-line); }
+.pv2-rl-name { color: var(--pv-ink); font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.pv2-rl-price { font-size: 18px; font-weight: 800; color: var(--pv-ink); white-space: nowrap; }
+
+/* Search box & dropdown */
+.pv2-ch {
+  width: 100%;
+  border: 2px solid var(--pv-accent);
+  border-radius: 16px;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  font-size: 18px;
+  background: var(--pv-card);
+  color: var(--pv-ink);
+  font: inherit;
+}
+.pv2-ch:focus-within { box-shadow: 0 0 0 3px rgba(15, 107, 79, 0.18); }
+.pv2-ch.open { border-radius: 16px 16px 0 0; border-bottom: 0; box-shadow: none !important; }
+.pv2-ch input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--pv-ink);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  outline: none;
+  padding: 12px 0;
+}
+.pv2-ch-clear {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--pv-soft);
+  color: var(--pv-ink);
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+.pv2-drop {
+  border: 2px solid var(--pv-accent);
+  border-top: 1px solid var(--pv-line);
+  margin-top: -1px;
+  border-radius: 0 0 16px 16px;
+  background: var(--pv-card);
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 6px 8px 10px;
+  box-shadow: 0 8px 20px rgba(14, 42, 32, 0.14);
+}
+.pv2-dh {
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--pv-ink);
+  padding: 6px 4px 2px;
+}
+.pv2-grp {
+  font-weight: 800;
+  color: var(--pv-ink2);
+  margin: 10px 4px 4px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.pv2-r {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--pv-card);
+  color: var(--pv-ink);
+  border: 1px solid var(--pv-line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin: 6px 0;
+  min-height: 56px;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+}
+.pv2-r:hover, .pv2-r:active { border-color: var(--pv-accent); background: var(--pv-soft); }
+.pv2-r.on { border: 2px solid var(--pv-accent); background: var(--pv-soft); }
+.pv2-r b { display: block; font-size: 15.5px; line-height: 1.25; }
+.pv2-r small { display: block; color: var(--pv-ink2); font-size: 13px; margin-top: 2px; line-height: 1.3; }
+.pv2-r-price { text-align: end; font-weight: 800; font-size: 16px; white-space: nowrap; flex: none; }
+.pv2-paie { display: block; font-size: 12px; font-weight: 700; color: var(--pv-ok); margin-top: 2px; white-space: nowrap; }
+
+/* Status pills (2 statuses ONLY) */
+.pv2-tg {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 2px 8px;
+  margin-inline-start: 4px;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.pv2-tg.oui { background: var(--pv-ok-bg); color: var(--pv-ok); }
+.pv2-tg.non { background: var(--pv-no-bg); color: var(--pv-no); }
+
+/* Selection card */
+.pv2-sel {
+  border: 2px solid var(--pv-accent);
+  background: var(--pv-soft);
+  border-radius: 18px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.pv2-sel.danger {
+  border-color: var(--pv-no);
+  background: var(--pv-no-box);
+}
+.pv2-sel-title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.pv2-sel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  padding: 7px 0;
+}
+.pv2-sel-row.ok { color: var(--pv-ok); font-weight: 700; }
+.pv2-price-inp {
+  width: 128px;
+  min-height: 46px;
+  border: 2px solid var(--pv-accent);
+  border-radius: 12px;
+  background: var(--pv-card);
+  color: var(--pv-ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: end;
+  padding: 6px 10px;
+}
+.pv2-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 20px;
+}
+.pv2-qty button {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  border: 2px solid var(--pv-accent);
+  background: var(--pv-card);
+  color: var(--pv-ink);
+  font-size: 24px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.pv2-qty button:active { background: var(--pv-med); }
+
+/* Red alert box */
+.pv2-alerte {
+  border: 2px solid var(--pv-no);
+  background: var(--pv-no-box);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.pv2-alerte b { display: block; color: var(--pv-no); font-size: 16px; margin-bottom: 3px; }
+
+/* Generics / alternatives box */
+.pv2-gen {
+  border: 2px solid var(--pv-ok);
+  border-radius: 16px;
+  padding: 8px 10px 10px;
+  margin: 12px 0;
+  background: var(--pv-card);
+}
+.pv2-gt {
+  font-weight: 800;
+  color: var(--pv-ok);
+  font-size: 16px;
+  padding: 4px 2px;
+}
+
+/* Grid tiles (consultations / rubriques / imaging / separate dossiers) */
+.pv2-grt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+.pv2-tu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1.5px solid var(--pv-ok);
+  border-radius: 16px;
+  padding: 14px 8px;
+  color: #1E5A3A;
+  background: #F6FAF6;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  min-height: 76px;
+  cursor: pointer;
+}
+.pv2-tu.wide { grid-column: 1 / -1; min-height: 60px; font-size: 18px; }
+.pv2-tu.price { font-size: 20px; min-height: 62px; }
+.pv2-tu.active {
+  background: var(--pv-accent);
+  color: var(--pv-on);
+  border-color: var(--pv-accent);
+}
+.pv2-tu svg { width: 32px; height: 32px; }
+
+/* Big action buttons */
+.pv2-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  border-radius: 16px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  margin-top: 10px;
+  cursor: pointer;
+  padding: 12px 16px;
+}
+.pv2-btn.p {
+  background: var(--pv-accent);
+  color: var(--pv-on);
+  border: 0;
+}
+.pv2-btn.p:hover { background: var(--pv-accent-dark); }
+.pv2-btn.p:disabled { opacity: 0.45; cursor: not-allowed; }
+.pv2-btn.s {
+  background: var(--pv-card);
+  border: 2px solid var(--pv-accent);
+  color: var(--pv-ink);
+}
+.pv2-btn.link {
+  background: transparent;
+  border: 0;
+  color: var(--pv-ink2);
+  text-decoration: underline;
+  font-size: 14.5px;
+  font-weight: 600;
+  min-height: 44px;
+  margin-top: 6px;
+}
+
+/* Chronic toggle */
+.pv2-chronic {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--pv-card);
+  border: 1px solid var(--pv-line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pv2-chronic input { width: 22px; height: 22px; accent-color: var(--pv-accent); }
+
+/* Bottom nav */
+.pv2-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  z-index: 30;
+  display: flex;
+  background: var(--pv-card);
+  border-top: 1px solid var(--pv-line);
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+.pv2-nav button {
+  flex: 1;
+  background: none;
+  border: 0;
+  color: var(--pv-ink2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 4px;
+  min-height: 52px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.pv2-nav button b { font-size: 20px; line-height: 1; }
+.pv2-nav button.on {
+  color: var(--pv-accent);
+  background: var(--pv-soft);
+}
+
+/* Slide-in Drawer (Screen 15) */
+.pv2-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 42, 32, 0.45);
+  z-index: 60;
+  display: flex;
+}
+.pv2-drawer {
+  width: min(330px, 88vw);
+  height: 100%;
+  background: var(--pv-bg);
+  color: var(--pv-ink);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  box-shadow: 4px 0 28px rgba(14, 42, 32, 0.25);
+}
+[dir="rtl"] .pv2-drawer { box-shadow: -4px 0 28px rgba(14, 42, 32, 0.25); }
+.pv2-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--pv-card);
+  border-bottom: 1px solid var(--pv-line);
+}
+.pv2-drawer-body { padding: 12px; flex: 1; }
+.pv2-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--pv-card);
+  color: var(--pv-ink);
+  border: 1px solid var(--pv-line);
+  border-radius: 14px;
+  padding: 14px 14px;
+  margin: 8px 0;
+  min-height: 54px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pv2-menu-item:hover { border-color: var(--pv-accent); background: var(--pv-soft); }
+.pv2-menu-item small { display: block; font-size: 12.5px; color: var(--pv-ink2); font-weight: 500; margin-top: 2px; }
+.pv2-sep-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--pv-ink2);
+  text-transform: uppercase;
+  margin: 16px 4px 4px;
+}
+
+/* Modal sheet */
+.pv2-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 42, 32, 0.5);
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.pv2-modal {
+  width: 100%;
+  max-width: 420px;
+  background: var(--pv-card);
+  color: var(--pv-ink);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 18px 44px rgba(14, 42, 32, 0.28);
+}
+.pv2-modal h3 { margin: 0 0 12px; font-size: 19px; font-weight: 800; }
+
+/* Saved dossier card */
+.pv2-dos-card {
+  width: 100%;
+  background: var(--pv-card);
+  border: 1.5px solid var(--pv-line);
+  border-radius: 16px;
+  padding: 13px 14px;
+  margin: 9px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: start;
+  cursor: pointer;
+  font: inherit;
+  color: var(--pv-ink);
+}
+.pv2-dos-card:hover { border-color: var(--pv-accent); }
+.pv2-dos-card b { display: block; font-size: 16px; }
+.pv2-dos-card small { display: block; font-size: 13px; color: var(--pv-ink2); margin-top: 2px; }
+.pv2-empty {
+  text-align: center;
+  color: var(--pv-ink2);
+  border: 1.5px dashed var(--pv-line);
+  border-radius: 16px;
+  padding: 20px 14px;
+  margin: 10px 0;
+  font-size: 14.5px;
+}
+
+@media print {
+  .pv2-header, .pv2-nav, .no-print { display: none !important; }
+  .pv2-root { max-width: 100%; box-shadow: none; }
+  .pv2-main { padding: 0; }
+}
+</style>
 </head>
 <body>
   <a id="skip-link" class="skip-link" href="#main-content">Aller au contenu principal</a>
@@ -5792,7 +6460,7 @@ function parseRoute() {
   const raw = location.hash.replace(/^#\/?/, '') || 'sim';
   const parts = raw.split('/');
   const page = parts[0];
-  const valid = ['sim', 'dossiers', 'dossier', 'explorer', 'medecin', 'settings'];
+  const valid = ['sim', 'cons', 'med', 'autre', 'lab', 'img', 'kine', 'recap', 'op', 'dent', 'opt', 'app', 'compare', 'account', 'dossiers', 'dossier', 'explorer', 'medecin', 'settings'];
   return { page: valid.includes(page) ? page : 'sim', param: parts[1] || null };
 }
 
@@ -5928,6 +6596,1812 @@ function buildLangSwitch(t) {
   );
 }
 
+/* === PATIENT V2 START === */
+// Parcours Patient refait selon les maquettes validées du 29/12 (Émeraude, FR + AR RTL).
+// Zéro photo d'ordonnance, zéro micro, zéro scan, zéro IA payante.
+// L'Espace Pro médical (renderMedecin) reste 100% intact.
+
+const PV2_SEARCH = __M_core_search_js;
+const pv2SearchActs = PV2_SEARCH.searchActs;
+const pv2Norm = PV2_SEARCH.norm;
+const pv2Toast = __M_core_dom_js.showToast;
+const pv2NewId = __M_core_storage_js.newId;
+const pv2WipeAll = __M_core_storage_js.wipeAllLocalData;
+// Explicit module bindings (zero shadowing)
+
+const PV2_I18N = {
+  fr: {
+    app: 'T Santé',
+    langSwitch: 'العربية',
+    navHome: 'Accueil',
+    navDossier: 'Mon dossier',
+    navAccount: 'Mon compte',
+    dh: ' DH',
+    orgNames: { cnss: 'CNSS', cnops: 'CNOPS', assurance: 'Assurance privée' },
+    orgShort: { cnss: 'CNSS', cnops: 'CNOPS', assurance: 'Assurance' },
+    orgTitle: 'Choisis ton organisme',
+    orgPay: 'paie',
+    homeQ: 'Que veux-tu faire ?',
+    b1: 'J’ai déjà acheté',
+    b1s: 'Je remplis mon dossier et je garde tout au propre',
+    b2: 'Je compare avant d’acheter',
+    b2s: 'Prix, moins cher, remboursé ou pas. Rien n’est enregistré.',
+    dosTitle: 'Mon dossier',
+    dosEmpty: 'Rien encore ajouté.',
+    consTitle: 'Consultation',
+    consSub: 'Consultation médecin',
+    consAide: 'Touche ce que tu as payé.',
+    consCtrl: 'Contrôle · 0 DH',
+    consOther: '✎ Autre montant',
+    consDone: 'Consultation terminée ✓',
+    consName: 'Consultation médecin',
+    medTitle: 'Médicaments',
+    medAide: 'Écris 2 lettres du nom, comme sur la boîte',
+    medPh: 'Nom du médicament',
+    medHint2: 'Tape au moins 2 lettres pour voir les boîtes vendues en pharmacie.',
+    medBoxes: '{n} boîte(s) vendue(s) en pharmacie',
+    medHidden: '{n} autre(s) présentation(s) ne sont pas vendues en pharmacie (hôpital ou retirées) : elles sont cachées.',
+    medNone: 'Aucune boîte trouvée pour « {q} ».',
+    medManual: 'Pas dans la liste ? Écris-le toi-même',
+    medManualName: 'Nom du médicament',
+    grpAdulte: 'Adulte',
+    grpEnfant: 'Enfant',
+    grpNourrisson: 'Nourrisson',
+    qtyLabel: 'Combien de boîtes ?',
+    paidLabel: 'J’ai payé',
+    medNext: 'Suivant : un autre médicament',
+    medDone: 'Médicaments terminés ✓',
+    medRub: 'Médicaments',
+    statRemb: 'Remboursé',
+    statNo: 'Pas remboursé',
+    dateOfficial: 'Selon la liste officielle des médicaments remboursables (ANAM, édition août 2018).',
+    otherTitle: 'Autre chose sur cette ordonnance ?',
+    otherSub: 'Ce que le médecin a pu prescrire en plus. Quand tu as fini une rubrique, tu reviens ici.',
+    otherFinish: 'Terminer le dossier',
+    labTitle: 'Analyses',
+    labAide: 'Écris 2 lettres du nom, comme sur l’ordonnance',
+    labPh: 'Nom de l’analyse',
+    labNext: 'Suivant : une autre analyse',
+    labDone: 'Analyses terminées ✓',
+    labManual: 'Pas dans la liste ? Écris-le toi-même',
+    imgTitle: 'Radio et imagerie',
+    imgAide: 'Choisis le type d’examen',
+    imgTypes: { radio: 'Radio', echo: 'Échographie', scanner: 'Scanner', irm: 'IRM' },
+    imgPh: 'Nom de l’examen',
+    imgNext: 'Suivant : un autre examen',
+    imgDone: 'Imagerie terminée ✓',
+    kineTitle: 'Kiné',
+    kineNameDef: 'Séances de rééducation',
+    kineNamePh: 'Nom (optionnel, ex. Rééducation du genou)',
+    kineSessions: 'Nombre de séances',
+    kineUnit: 'Prix d’une séance',
+    kineDone: 'Kiné terminée ✓',
+    recTitle: 'Mon récapitulatif',
+    recSub: 'Tout ce que tu as payé, rubrique par rubrique',
+    recNote: 'Selon la liste officielle des médicaments remboursables (ANAM, édition août 2018). Le remboursement final est décidé par ta caisse.',
+    recSave: 'Enregistrer mon dossier',
+    recShare: 'Partager (WhatsApp, PDF)',
+    recSavedToast: 'Dossier enregistré !',
+    recEmpty: 'Aucune dépense dans ce dossier pour le moment.',
+    recBackHome: 'Retour à l’accueil',
+    shareTitle: 'Partager mon dossier',
+    shareWa: 'Envoyer sur WhatsApp',
+    sharePdf: 'Imprimer / PDF',
+    shareCopy: 'Copier le résumé',
+    shareCopied: 'Résumé copié !',
+    close: 'Fermer',
+    cancel: 'Annuler',
+    ok: 'OK',
+    add: 'Ajouter',
+    customPriceTitle: 'Autre montant payé',
+    pricePh: 'Montant en DH',
+    sepTitle: 'Dossiers à part',
+    sepSub: 'Ouverts séparément de ton ordonnance du jour.',
+    opTitle: 'Opération, clinique',
+    opTypes: ['Opération', 'Hospitalisation', 'Accouchement', 'Autre'],
+    opNext: 'Suivant : une autre facture',
+    opPh: 'Nom (ex. Appendicite, Accouchement…)',
+    opPaidLabel: 'J’ai payé (facture clinique)',
+    dentTitle: 'Dentaire',
+    dentTypes: ['Soins', 'Prothèse', 'Orthodontie', 'Autre'],
+    dentNext: 'Suivant : un autre soin',
+    dentPh: 'Nom (ex. Soin de carie, Détartrage…)',
+    optTitle: 'Lunettes',
+    optTypes: ['Monture', 'Verres', 'Lentilles'],
+    optNext: 'Suivant : un autre élément',
+    optPh: 'Précision (optionnel)',
+    appTitle: 'Appareils',
+    appTypes: ['Auditif', 'Orthopédie', 'Fauteuil', 'Autre'],
+    appNext: 'Suivant : un autre appareil',
+    appPh: 'Nom (ex. Appareil auditif…)',
+    dosFinish: 'Dossier terminé ✓',
+    typeAide: 'Choisis le type',
+    cmpTitle: 'Je compare',
+    cmpSub: 'Rien n’est enregistré',
+    cmpQ: 'Quel médicament t’a donné le médecin ?',
+    cmpPharmacy: 'Prix en pharmacie',
+    cmpRemb: 'On me rembourse',
+    cmpChronic: 'Maladie chronique (90 %)',
+    cmpGenTitle: 'Moins cher, même médicament',
+    cmpGenSub: 'Même dose, même boîte. Touche pour remplacer.',
+    cmpNoCheaper: 'C’est déjà la boîte la moins chère de ce groupe en pharmacie.',
+    cmpEco: 'tu économises',
+    cmpGen: 'générique',
+    cmpOrig: 'original',
+    cmpAlertTitle: 'Ce médicament n’est pas remboursé.',
+    cmpAlertBody: 'Demande à ton médecin s’il peut te prescrire un de ceux-ci :',
+    cmpAltsTitle: 'Remboursés, même médicament',
+    cmpNoAlt: 'Aucune autre boîte remboursée trouvée pour ce médicament dans notre liste officielle.',
+    cmpNoBase: 'Base non disponible',
+    cmpRateTxt: '{r} %',
+    menuTitle: 'Menu',
+    mHome: 'Accueil',
+    mDossiers: 'Mes dossiers',
+    mOrg: 'Mon organisme : {o}',
+    mLang: 'Langue : Français / العربية',
+    mAccount: 'Mon compte et abonnement',
+    mHelp: 'Aide · WhatsApp',
+    mOtherApps: 'Mes autres applis Tatbiki',
+    mSeparate: 'Dossiers à part',
+    myDossiersTitle: 'Mes dossiers',
+    myDossiersEmpty: 'Aucun dossier enregistré pour l’instant.',
+    myDossiersOpenDraft: 'Reprendre le dossier en cours',
+    myDossiersDel: 'Supprimer',
+    myDossiersEst: 'Voir l’estimation de remboursement',
+    myDossiersEstPay: 'Total payé',
+    myDossiersEstRemb: 'Estimation remboursée',
+    myDossiersBack: '← Mes dossiers',
+    accTitle: 'Mon compte et abonnement',
+    accPlan: 'Accès gratuit (version de test)',
+    accPlanSub: 'Tes dossiers restent enregistrés uniquement sur cet appareil.',
+    accAssuRate: 'Taux de ton assurance privée (%)',
+    accClear: 'Effacer toutes mes données locales',
+    accClearConfirm: 'Effacer tous tes dossiers enregistrés sur cet appareil ?',
+    accCleared: 'Données locales effacées.',
+    accSrc: 'Sources publiques : AMMPS ({d}), guide ANAM ({g}), TNR 2006. Montants indicatifs.',
+    rubLabels: {
+      cons: 'Consultation médecin',
+      med: 'Médicaments',
+      lab: 'Analyses',
+      img: 'Radio et imagerie',
+      kine: 'Kiné (rééducation)',
+      op: 'Opération, clinique',
+      dent: 'Dentaire',
+      opt: 'Lunettes',
+      app: 'Appareils',
+    },
+    errPrice: 'Indique un montant valide (ex. 150).',
+    errName: 'Écris un nom avant de continuer.',
+  },
+  ar: {
+    app: 'T صحة',
+    langSwitch: 'Français',
+    navHome: 'الرئيسية',
+    navDossier: 'ملفي',
+    navAccount: 'حسابي',
+    dh: ' درهم',
+    orgNames: { cnss: 'CNSS', cnops: 'CNOPS', assurance: 'تأمين خاص' },
+    orgShort: { cnss: 'CNSS', cnops: 'CNOPS', assurance: 'تأمين' },
+    orgTitle: 'اختر صندوقك',
+    orgPay: 'تؤدي',
+    homeQ: 'ماذا تريد أن تفعل؟',
+    b1: 'اشتريت من قبل',
+    b1s: 'أملأ ملفي وأرتّب كل مصاريفي',
+    b2: 'أقارن قبل الشراء',
+    b2s: 'الثمن، الأرخص، يسترجع أم لا. لا يحفظ أي شيء.',
+    dosTitle: 'ملفي',
+    dosEmpty: 'لم تضف أي شيء بعد.',
+    consTitle: 'استشارة',
+    consSub: 'استشارة طبيب',
+    consAide: 'اضغط على ما دفعته.',
+    consCtrl: 'مراقبة · 0 درهم',
+    consOther: '✎ مبلغ آخر',
+    consDone: 'انتهيت من الاستشارة ✓',
+    consName: 'استشارة طبيب',
+    medTitle: 'الأدوية',
+    medAide: 'اكتب حرفين من الاسم، كما على العلبة',
+    medPh: 'اسم الدواء',
+    medHint2: 'اكتب حرفين على الأقل لرؤية العلب المباعة في الصيدلية.',
+    medBoxes: '{n} علبة تباع في الصيدلية',
+    medHidden: '{n} أشكال أخرى لا تباع في الصيدلية (مستشفى أو سحبت): مخفية.',
+    medNone: 'لم نجد أي علبة لـ « {q} ».',
+    medManual: 'غير موجود في القائمة؟ اكتبه بنفسك',
+    medManualName: 'اسم الدواء',
+    grpAdulte: 'الكبار',
+    grpEnfant: 'الأطفال',
+    grpNourrisson: 'الرضع',
+    qtyLabel: 'كم علبة؟',
+    paidLabel: 'دفعت',
+    medNext: 'التالي: دواء آخر',
+    medDone: 'انتهيت من الأدوية ✓',
+    medRub: 'الأدوية',
+    statRemb: 'يسترجع',
+    statNo: 'لا يسترجع',
+    dateOfficial: 'حسب اللائحة الرسمية للأدوية القابلة للاسترجاع (الوكالة الوطنية للتأمين الصحي، طبعة غشت 2018).',
+    otherTitle: 'شيء آخر في هذه الوصفة؟',
+    otherSub: 'ما قد يكون الطبيب وصفه أيضا. عندما تنتهي من باب، ترجع إلى هنا.',
+    otherFinish: 'إنهاء الملف',
+    labTitle: 'تحاليل',
+    labAide: 'اكتب حرفين من الاسم، كما في الوصفة',
+    labPh: 'اسم التحليل',
+    labNext: 'التالي: تحليل آخر',
+    labDone: 'انتهيت من التحاليل ✓',
+    labManual: 'غير موجود في القائمة؟ اكتبه بنفسك',
+    imgTitle: 'أشعة وتصوير',
+    imgAide: 'اختر نوع الفحص',
+    imgTypes: { radio: 'أشعة', echo: 'إيكوغرافي', scanner: 'سكانير', irm: 'رنين مغناطيسي' },
+    imgPh: 'اسم الفحص',
+    imgNext: 'التالي: فحص آخر',
+    imgDone: 'انتهيت من التصوير ✓',
+    kineTitle: 'الترويض الطبي',
+    kineNameDef: 'حصص الترويض الطبي',
+    kineNamePh: 'الاسم (اختياري، مثل ترويض الركبة)',
+    kineSessions: 'عدد الحصص',
+    kineUnit: 'ثمن الحصة الواحدة',
+    kineDone: 'انتهيت من الترويض ✓',
+    recTitle: 'ملخصي',
+    recSub: 'كل ما دفعته، بابا بباب',
+    recNote: 'حسب اللائحة الرسمية للأدوية المسترجعة (الوكالة الوطنية للتأمين الصحي، طبعة غشت 2018). الاسترجاع النهائي تقرره صندوقك.',
+    recSave: 'حفظ ملفي',
+    recShare: 'مشاركة (واتساب، PDF)',
+    recSavedToast: 'تم حفظ الملف!',
+    recEmpty: 'لا توجد مصاريف في هذا الملف بعد.',
+    recBackHome: 'العودة إلى الرئيسية',
+    shareTitle: 'مشاركة ملفي',
+    shareWa: 'إرسال عبر واتساب',
+    sharePdf: 'طباعة / PDF',
+    shareCopy: 'نسخ الملخص',
+    shareCopied: 'تم نسخ الملخص!',
+    close: 'إغلاق',
+    cancel: 'إلغاء',
+    ok: 'حسنا',
+    add: 'إضافة',
+    customPriceTitle: 'مبلغ آخر مدفوع',
+    pricePh: 'المبلغ بالدرهم',
+    sepTitle: 'ملفات مستقلة',
+    sepSub: 'تفتح بشكل منفصل عن وصفة اليوم.',
+    opTitle: 'عملية، مصحة',
+    opTypes: ['عملية', 'استشفاء', 'ولادة', 'أخرى'],
+    opNext: 'التالي: فاتورة أخرى',
+    opPh: 'الاسم (مثل الزائدة، ولادة…)',
+    opPaidLabel: 'دفعت (فاتورة المصحة)',
+    dentTitle: 'الأسنان',
+    dentTypes: ['علاجات', 'تركيبات', 'تقويم الأسنان', 'أخرى'],
+    dentNext: 'التالي: علاج آخر',
+    dentPh: 'الاسم (مثل علاج تسوس، إزالة الجير…)',
+    optTitle: 'نظارات',
+    optTypes: ['إطار', 'عدسات', 'عدسات لاصقة'],
+    optNext: 'التالي: عنصر آخر',
+    optPh: 'تفصيل (اختياري)',
+    appTitle: 'أجهزة',
+    appTypes: ['سمع', 'تقويم العظام', 'كرسي متحرك', 'أخرى'],
+    appNext: 'التالي: جهاز آخر',
+    appPh: 'الاسم (مثل جهاز سمع…)',
+    dosFinish: 'إنهاء الملف ✓',
+    typeAide: 'اختر النوع',
+    cmpTitle: 'أقارن',
+    cmpSub: 'لا يحفظ أي شيء',
+    cmpQ: 'أي دواء وصفه لك الطبيب؟',
+    cmpPharmacy: 'ثمن الصيدلية',
+    cmpRemb: 'يسترجعون لي',
+    cmpChronic: 'مرض مزمن (90٪)',
+    cmpGenTitle: 'أرخص، نفس الدواء',
+    cmpGenSub: 'نفس الجرعة، نفس العلبة. اضغط للاستبدال.',
+    cmpNoCheaper: 'هذه هي أرخص علبة في هذه المجموعة في الصيدلية.',
+    cmpEco: 'توفر',
+    cmpGen: 'جنيس',
+    cmpOrig: 'أصلي',
+    cmpAlertTitle: 'هذا الدواء لا يسترجع.',
+    cmpAlertBody: 'اسأل طبيبك إن كان يمكنه أن يصف لك أحد هذه:',
+    cmpAltsTitle: 'تسترجع، نفس الدواء',
+    cmpNoAlt: 'لم نجد علبة أخرى مسترجعة لنفس الدواء في اللائحة الرسمية.',
+    cmpNoBase: 'الأساس غير متوفر',
+    cmpRateTxt: '{r} ٪',
+    menuTitle: 'القائمة',
+    mHome: 'الرئيسية',
+    mDossiers: 'ملفاتي',
+    mOrg: 'صندوقي: {o}',
+    mLang: 'اللغة: Français / العربية',
+    mAccount: 'حسابي واشتراكي',
+    mHelp: 'مساعدة · واتساب',
+    mOtherApps: 'تطبيقاتي الأخرى Tatbiki',
+    mSeparate: 'ملفات مستقلة',
+    myDossiersTitle: 'ملفاتي',
+    myDossiersEmpty: 'لا يوجد ملف محفوظ حتى الآن.',
+    myDossiersOpenDraft: 'متابعة الملف الحالي',
+    myDossiersDel: 'حذف',
+    myDossiersEst: 'رؤية تقدير الاسترجاع',
+    myDossiersEstPay: 'مجموع المدفوع',
+    myDossiersEstRemb: 'التقدير المسترجع',
+    myDossiersBack: 'ملفاتي ←',
+    accTitle: 'حسابي واشتراكي',
+    accPlan: 'ولوج مجاني (نسخة تجريبية)',
+    accPlanSub: 'ملفاتك تحفظ فقط على هذا الجهاز.',
+    accAssuRate: 'نسبة التأمين الخاص (٪)',
+    accClear: 'مسح كل بياناتي المحلية',
+    accClearConfirm: 'هل تريد مسح كل ملفاتك المحفوظة على هذا الجهاز؟',
+    accCleared: 'تم مسح البيانات المحلية.',
+    accSrc: 'مصادر عمومية: AMMPS ({d})، دليل ANAM ({g})، TNR 2006. مبالغ تقريبية.',
+    rubLabels: {
+      cons: 'استشارة طبيب',
+      med: 'الأدوية',
+      lab: 'تحاليل',
+      img: 'أشعة وتصوير',
+      kine: 'الترويض الطبي',
+      op: 'عملية، مصحة',
+      dent: 'الأسنان',
+      opt: 'نظارات',
+      app: 'أجهزة',
+    },
+    errPrice: 'أدخل مبلغا صحيحا (مثل 150).',
+    errName: 'اكتب اسما قبل المتابعة.',
+  },
+};
+
+const PV2_SVG = {
+  receipt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5M8 11h6M11 8v6"/></svg>',
+  pill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7a3.5 3.5 0 0 0-5-5L2 12a3.5 3.5 0 0 0 5 5zM7 7l5 5"/></svg>',
+  cons: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>',
+  lab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v11a4 4 0 0 0 4 0V3"/><path d="M10 10h4"/></svg>',
+  img: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9l3 3-3 3M13 15h3"/></svg>',
+  kine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="2"/><path d="M13 7v6l3 4M13 13l-4 2M10 9l-3 3M7 21l3-6M16 17v4"/></svg>',
+  op: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg>',
+  dent: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4c-2 0-3 2-3 4 0 3 1 5 2 8l1 4h1.5l1.5-5h2l1.5 5H16l1-4c1-3 2-5 2-8 0-2-1-4-3-4-1.5 0-2.5 1-4 1S8.5 4 7 4z"/></svg>',
+  opt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="14" r="3.5"/><circle cx="17" cy="14" r="3.5"/><path d="M10.5 14h3M3.5 14 5 8M20.5 14 19 8"/></svg>',
+  app: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17a5 5 0 1 1 8-4c0 2-2 3-2 5a3 3 0 0 1-6 0"/></svg>',
+};
+
+const pv2 = {
+  menuOpen: false,
+  chronic: false,
+  // Active ordonnance draft (Chemin A)
+  draft: { kind: 'ordonnance', lines: [] },
+  // Separate dossier draft (11-14)
+  sepDraft: { kind: 'op', lines: [] },
+  // Recap source: 'draft' or 'sep'
+  recapSource: 'draft',
+  // Screen-local UI state
+  consAmount: 300,
+  medQuery: '',
+  medSelected: null,
+  medQty: 1,
+  medPaid: '',
+  labQuery: '',
+  labSelected: null,
+  labPaid: '',
+  imgType: 'radio',
+  imgQuery: '',
+  imgSelected: null,
+  imgPaid: '',
+  kineName: '',
+  kineSessions: 10,
+  kineUnit: 100,
+  sepTypeIdx: 0,
+  sepQuery: '',
+  sepSelected: null,
+  sepPaid: '',
+  cmpQuery: '',
+  cmpSelected: null,
+  activeSavedId: null,
+  showEstInSaved: false,
+};
+
+function pv2T(lang, key, vars) {
+  const dict = PV2_I18N[lang === 'ar' ? 'ar' : 'fr'];
+  let val = dict[key];
+  if (val === undefined) val = PV2_I18N.fr[key] ?? key;
+  if (typeof val === 'string' && vars) {
+    Object.keys(vars).forEach((k) => { val = val.replaceAll('{' + k + '}', String(vars[k])); });
+  }
+  return val;
+}
+
+function pv2Fmt(num, lang) {
+  const n = Math.round((Number(num) || 0) * 100) / 100;
+  const isInt = Math.abs(n - Math.round(n)) < 0.001;
+  const formatted = n.toLocaleString('fr-FR', {
+    minimumFractionDigits: isInt ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+  return formatted + pv2T(lang, 'dh');
+}
+
+function pv2IsReimb(m) {
+  return Boolean(m && m.remboursable === true);
+}
+
+function pv2Rate(ctx) {
+  if (pv2.chronic) return 0.9;
+  const reg = ctx.meta.regime || 'cnss';
+  if (reg === 'assurance') {
+    const r = Number(ctx.meta.tauxAssurance);
+    return Number.isFinite(r) && r > 0 ? Math.min(1, r / 100) : 0.7;
+  }
+  return 0.7;
+}
+
+function pv2CalcMedRemb(ctx, med, pricePaid) {
+  if (!med || !pv2IsReimb(med)) return { remb: 0, base: 0, rate: 0, hasBase: false };
+  const prix = Math.max(0, Number(pricePaid ?? med.ppv ?? 0) || 0);
+  const rate = pv2Rate(ctx);
+  let base = prix;
+  if (typeof med.base === 'number' && med.base > 0) {
+    base = Math.min(prix, med.base);
+  }
+  const remb = Math.round(Math.min(prix, base * rate) * 100) / 100;
+  return { remb, base, rate, hasBase: true };
+}
+
+function pv2CalcLineRemb(ctx, line) {
+  if (line.rub === 'med' && line.medId && ctx.catalogue) {
+    const med = ctx.catalogue.byId(line.medId);
+    if (med) {
+      const unitPaid = line.qty > 0 ? (line.paid / line.qty) : line.paid;
+      const res = pv2CalcMedRemb(ctx, med, unitPaid);
+      return Math.round(Math.min(line.paid, res.remb * (line.qty || 1)) * 100) / 100;
+    }
+  }
+  const rate = pv2Rate(ctx);
+  if (typeof line.tnr === 'number' && line.tnr > 0) {
+    const base = Math.min(line.paid, line.tnr * (line.qty || 1));
+    return Math.round(Math.min(line.paid, base * rate) * 100) / 100;
+  }
+  return null;
+}
+
+function pv2ClassifyBox(m) {
+  const txt = ((m.nom || '') + ' ' + (m.forme || '') + ' ' + (m.presentation || '')).toLowerCase();
+  if (/nourrisson|b[eé]b[eé]/.test(txt) || (/flacons*des*30s*ml/.test(txt) && /sirop|suspension|orale/.test(txt))) return 'nourrisson';
+  if (/enfant|p[eé]diat|sirop|suspensions*(buv|orale)/.test(txt)) return 'enfant';
+  return 'adulte';
+}
+
+function pv2ShortDesc(m, lang) {
+  const dose = String(m.dosage || '').trim();
+  const formeRaw = String(m.forme || '').toLowerCase();
+  let forme = m.forme || '';
+  if (lang === 'ar') {
+    if (/sachet/.test(formeRaw)) forme = 'أكياس';
+    else if (/comprim/.test(formeRaw)) forme = 'أقراص';
+    else if (/g[eé]lule/.test(formeRaw)) forme = 'كبسولات';
+    else if (/suspension|sirop/.test(formeRaw)) forme = 'شراب';
+    else if (/cr[eè]me/.test(formeRaw)) forme = 'كريم';
+    else if (/pommade/.test(formeRaw)) forme = 'مرهم';
+    else if (/collyre/.test(formeRaw)) forme = 'قطرة عين';
+    else if (/inject/.test(formeRaw)) forme = 'حقنة';
+  } else {
+    if (/sachet/.test(formeRaw)) forme = 'sachets';
+    else if (/comprim/.test(formeRaw)) forme = 'comprimés';
+    else if (/g[eé]lule/.test(formeRaw)) forme = 'gélules';
+    else if (/suspension|sirop/.test(formeRaw)) forme = 'sirop';
+  }
+  const pres = String(m.presentation || '')
+    .replace(/BOITE DE 1 FLACON DE /i, lang === 'ar' ? 'قارورة ' : 'flacon de ')
+    .replace(/BOITE DE /i, lang === 'ar' ? 'علبة ' : 'boîte de ')
+    .toLowerCase();
+  return { head: [dose, forme].filter(Boolean).join(' · ') || m.nom, pres };
+}
+
+function pv2El(tag, attrs, children) {
+  const el = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k === 'html') el.innerHTML = v;
+      else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
+      else el.setAttribute(k, v === true ? '' : String(v));
+    }
+  }
+  if (children) {
+    const arr = Array.isArray(children) ? children : [children];
+    arr.forEach((c) => {
+      if (c === null || c === undefined || c === false) return;
+      el.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+    });
+  }
+  return el;
+}
+
+function pv2SvgBox(svgStr, cls = 'pv2-ti-ico') {
+  const s = pv2El('span', { class: cls, html: svgStr, 'aria-hidden': 'true' });
+  return s;
+}
+
+function pv2StatusPill(isOk, lang) {
+  return pv2El('span', {
+    class: 'pv2-tg ' + (isOk ? 'oui' : 'non'),
+    text: pv2T(lang, isOk ? 'statRemb' : 'statNo'),
+  });
+}
+
+function pv2SummaryLines(lines, lang) {
+  // Groups lines by rubric in order, returns [{rub, label, count, paid}]
+  const order = ['cons', 'med', 'lab', 'img', 'kine', 'op', 'dent', 'opt', 'app'];
+  const map = new Map();
+  lines.forEach((l) => {
+    const k = l.rub;
+    if (!map.has(k)) map.set(k, { rub: k, count: 0, paid: 0 });
+    const g = map.get(k);
+    g.count += 1;
+    g.paid = Math.round((g.paid + (Number(l.paid) || 0)) * 100) / 100;
+  });
+  const rl = pv2T(lang, 'rubLabels');
+  return order.filter((k) => map.has(k)).map((k) => {
+    const g = map.get(k);
+    const label = g.count > 1 ? (rl[k] || k) + ' (' + g.count + ')' : (rl[k] || k);
+    return { ...g, label };
+  });
+}
+
+function pv2MonDossierBox(lines, lang) {
+  const grouped = pv2SummaryLines(lines, lang);
+  if (!grouped.length) return null;
+  return pv2El('div', { class: 'pv2-dos-wrap' }, [
+    pv2El('div', { class: 'pv2-dos-title', text: pv2T(lang, 'dosTitle') }),
+    pv2El('div', { class: 'pv2-rl' }, grouped.map((g) =>
+      pv2El('div', { class: 'pv2-rl-row' }, [
+        pv2El('span', { class: 'pv2-rl-name', text: '✓ ' + g.label }),
+        pv2El('b', { class: 'pv2-rl-price', text: pv2Fmt(g.paid, lang) }),
+      ])
+    )),
+  ]);
+}
+
+function pv2ParseNum(str) {
+  const cleaned = String(str ?? '').replace(/\s/g, '').replace(',', '.');
+  const n = Number(cleaned);
+  return Number.isFinite(n) && n >= 0 ? n : NaN;
+}
+
+function pv2OpenOrgModal(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const cur = ctx.meta.regime || 'cnss';
+  const bg = pv2El('div', { class: 'pv2-modal-bg', onclick: (e) => { if (e.target === bg) bg.remove(); } });
+  const modal = pv2El('div', { class: 'pv2-modal', role: 'dialog', 'aria-modal': 'true' }, [
+    pv2El('h3', { text: pv2T(lang, 'orgTitle') }),
+    ...['cnss', 'cnops', 'assurance'].map((id) =>
+      pv2El('button', {
+        type: 'button',
+        class: 'pv2-r' + (cur === id ? ' on' : ''),
+        onclick: () => { bg.remove(); ctx.setMeta({ regime: id }); },
+      }, [
+        pv2El('b', { text: pv2T(lang, 'orgNames')[id] }),
+        cur === id ? pv2El('span', { class: 'pv2-tg oui', text: '✓' }) : null,
+      ])
+    ),
+    pv2El('button', { type: 'button', class: 'pv2-btn link', text: pv2T(lang, 'close'), onclick: () => bg.remove() }),
+  ]);
+  bg.appendChild(modal);
+  document.body.appendChild(bg);
+}
+
+function pv2OpenManualModal(ctx, title, namePlaceholder, defaultPaid, onSave) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const nameInp = namePlaceholder ? pv2El('input', {
+    type: 'text', class: 'pv2-ch', style: 'padding:0 14px;font-size:17px;margin-bottom:10px;',
+    placeholder: namePlaceholder,
+  }) : null;
+  const priceInp = pv2El('input', {
+    type: 'number', inputmode: 'decimal', min: '0', step: '0.01',
+    class: 'pv2-ch', style: 'padding:0 14px;font-size:19px;font-weight:800;',
+    placeholder: pv2T(lang, 'pricePh'),
+    value: defaultPaid !== undefined && defaultPaid !== null ? String(defaultPaid) : '',
+  });
+  const bg = pv2El('div', { class: 'pv2-modal-bg', onclick: (e) => { if (e.target === bg) bg.remove(); } });
+  const modal = pv2El('div', { class: 'pv2-modal', role: 'dialog', 'aria-modal': 'true' }, [
+    pv2El('h3', { text: title }),
+    nameInp,
+    priceInp,
+    pv2El('button', {
+      type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'ok'),
+      onclick: () => {
+        const val = pv2ParseNum(priceInp.value);
+        if (Number.isNaN(val)) { pv2Toast(pv2T(lang, 'errPrice'), { type: 'error' }); return; }
+        const nm = nameInp ? nameInp.value.trim() : '';
+        if (nameInp && !nm) { pv2Toast(pv2T(lang, 'errName'), { type: 'error' }); return; }
+        bg.remove();
+        onSave(nm, Math.round(val * 100) / 100);
+      },
+    }),
+    pv2El('button', { type: 'button', class: 'pv2-btn link', text: pv2T(lang, 'cancel'), onclick: () => bg.remove() }),
+  ]);
+  bg.appendChild(modal);
+  document.body.appendChild(bg);
+  setTimeout(() => (nameInp || priceInp).focus(), 40);
+}
+
+function pv2OpenShareModal(ctx, lines, title) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const grouped = pv2SummaryLines(lines, lang);
+  const textLines = [
+    (title || pv2T(lang, 'app') + ' — ' + pv2T(lang, 'recTitle')),
+    '',
+    ...grouped.map((g) => '• ' + g.label + ' : ' + pv2Fmt(g.paid, lang)),
+    '',
+    pv2T(lang, 'recNote'),
+  ];
+  const text = textLines.join('\n');
+  const bg = pv2El('div', { class: 'pv2-modal-bg', onclick: (e) => { if (e.target === bg) bg.remove(); } });
+  const modal = pv2El('div', { class: 'pv2-modal', role: 'dialog', 'aria-modal': 'true' }, [
+    pv2El('h3', { text: pv2T(lang, 'shareTitle') }),
+    pv2El('a', {
+      href: 'https://wa.me/?text=' + encodeURIComponent(text),
+      target: '_blank', rel: 'noopener noreferrer',
+      class: 'pv2-btn p', style: 'text-decoration:none;',
+      text: pv2T(lang, 'shareWa'),
+    }),
+    pv2El('button', {
+      type: 'button', class: 'pv2-btn s', text: pv2T(lang, 'sharePdf'),
+      onclick: () => { bg.remove(); setTimeout(() => window.print(), 120); },
+    }),
+    pv2El('button', {
+      type: 'button', class: 'pv2-btn s', text: pv2T(lang, 'shareCopy'),
+      onclick: async () => {
+        try { await navigator.clipboard.writeText(text); pv2Toast(pv2T(lang, 'shareCopied')); }
+        catch { pv2Toast(pv2T(lang, 'shareCopied')); }
+        bg.remove();
+      },
+    }),
+    pv2El('button', { type: 'button', class: 'pv2-btn link', text: pv2T(lang, 'close'), onclick: () => bg.remove() }),
+  ]);
+  bg.appendChild(modal);
+  document.body.appendChild(bg);
+}
+
+function pv2RenderDrawer(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const curOrg = pv2T(lang, 'orgShort')[ctx.meta.regime || 'cnss'] || 'CNSS';
+  const close = () => { pv2.menuOpen = false; ctx.rerender(); };
+  const go = (route, fn) => () => { pv2.menuOpen = false; if (fn) fn(); ctx.navigate(route); };
+
+  const backdrop = pv2El('div', { class: 'pv2-backdrop no-print', onclick: (e) => { if (e.target === backdrop) close(); } }, [
+    pv2El('aside', { class: 'pv2-drawer', role: 'dialog', 'aria-label': pv2T(lang, 'menuTitle') }, [
+      pv2El('div', { class: 'pv2-drawer-head' }, [
+        pv2El('b', { style: 'font-size:20px;', text: pv2T(lang, 'menuTitle') }),
+        pv2El('button', { type: 'button', class: 'pv2-menu-btn', text: '✕', 'aria-label': pv2T(lang, 'close'), onclick: close }),
+      ]),
+      pv2El('div', { class: 'pv2-drawer-body' }, [
+        pv2El('button', { type: 'button', class: 'pv2-menu-item', onclick: go('sim') }, [pv2El('span', { text: pv2T(lang, 'mHome') }), pv2El('span', { text: lang === 'ar' ? '‹' : '›' })]),
+        pv2El('button', { type: 'button', class: 'pv2-menu-item', onclick: go('dossiers', () => { pv2.activeSavedId = null; }) }, [pv2El('span', { text: pv2T(lang, 'mDossiers') }), pv2El('span', { text: lang === 'ar' ? '‹' : '›' })]),
+        pv2El('button', { type: 'button', class: 'pv2-menu-item', onclick: () => { pv2.menuOpen = false; ctx.rerender(); pv2OpenOrgModal(ctx); } }, [pv2El('span', { text: pv2T(lang, 'mOrg', { o: curOrg }) }), pv2El('span', { text: lang === 'ar' ? '‹' : '›' })]),
+        pv2El('button', { type: 'button', class: 'pv2-menu-item', onclick: () => { pv2.menuOpen = false; ctx.setMeta({ langue: lang === 'ar' ? 'fr' : 'ar' }); } }, [pv2El('span', { text: pv2T(lang, 'mLang') }), pv2El('span', { text: lang === 'ar' ? '‹' : '›' })]),
+        pv2El('button', { type: 'button', class: 'pv2-menu-item', onclick: go('account') }, [pv2El('span', { text: pv2T(lang, 'mAccount') }), pv2El('span', { text: lang === 'ar' ? '‹' : '›' })]),
+        pv2El('a', { class: 'pv2-menu-item', href: 'https://wa.me/212717400333', target: '_blank', rel: 'noopener noreferrer' }, [pv2El('span', null, [pv2T(lang, 'mHelp'), pv2El('small', { dir: 'ltr', style: 'text-align:start;font-weight:700;', text: '0717400333' })]), pv2El('span', { text: '↗' })]),
+        pv2El('a', { class: 'pv2-menu-item', href: 'https://tatbiki.pro/', target: '_blank', rel: 'noopener noreferrer' }, [pv2El('span', { text: pv2T(lang, 'mOtherApps') }), pv2El('span', { text: '↗' })]),
+        pv2El('div', { class: 'pv2-sep-label', text: pv2T(lang, 'mSeparate') }),
+        pv2El('button', { type: 'button', class: 'pv2-menu-item', onclick: go('op', () => pv2StartSep('op')) }, [pv2El('span', { text: pv2T(lang, 'opTitle') }), pv2El('span', { text: lang === 'ar' ? '‹' : '›' })]),
+        pv2El('button', { type: 'button', class: 'pv2-menu-item', onclick: go('dent', () => pv2StartSep('dent')) }, [pv2El('span', { text: pv2T(lang, 'dentTitle') }), pv2El('span', { text: lang === 'ar' ? '‹' : '›' })]),
+        pv2El('button', { type: 'button', class: 'pv2-menu-item', onclick: go('opt', () => pv2StartSep('opt')) }, [pv2El('span', { text: pv2T(lang, 'optTitle') }), pv2El('span', { text: lang === 'ar' ? '‹' : '›' })]),
+        pv2El('button', { type: 'button', class: 'pv2-menu-item', onclick: go('app', () => pv2StartSep('app')) }, [pv2El('span', { text: pv2T(lang, 'appTitle') }), pv2El('span', { text: lang === 'ar' ? '‹' : '›' })]),
+      ]),
+    ]),
+  ]);
+  return backdrop;
+}
+
+function pv2StartSep(kind) {
+  pv2.sepDraft = { kind, lines: [] };
+  pv2.sepTypeIdx = 0;
+  pv2.sepQuery = '';
+  pv2.sepSelected = null;
+  pv2.sepPaid = '';
+}
+
+function pv2BuildMedDropdown(ctx, q, showOrgPays, onSelect) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const trimmed = String(q || '').trim();
+  if (trimmed.length < 2) return null;
+
+  const allMatches = ctx.catalogue.searchMeds({ q: trimmed, onlyOnSale: false, limit: 200 });
+  const onSale = allMatches.list.filter((m) => m.vente === 1);
+  const hiddenCount = Math.max(0, allMatches.total - onSale.length);
+
+  if (!onSale.length) {
+    return pv2El('div', { class: 'pv2-drop' }, [
+      pv2El('div', { class: 'pv2-aide', text: pv2T(lang, 'medNone', { q: trimmed }) }),
+    ]);
+  }
+
+  const buckets = { adulte: [], enfant: [], nourrisson: [] };
+  onSale.forEach((m) => buckets[pv2ClassifyBox(m)].push(m));
+  const orgShort = pv2T(lang, 'orgShort')[ctx.meta.regime || 'cnss'] || 'CNSS';
+  const payWord = pv2T(lang, 'orgPay');
+
+  const firstName = (onSale[0].nom || trimmed).split(/\s+/)[0].toUpperCase();
+  const kids = [
+    pv2El('div', { class: 'pv2-dh' }, [pv2El('bdi', { dir: 'ltr', text: firstName }), ' · ' + pv2T(lang, 'medBoxes', { n: onSale.length })]),
+  ];
+
+  [['adulte', 'grpAdulte'], ['enfant', 'grpEnfant'], ['nourrisson', 'grpNourrisson']].forEach(([bk, key]) => {
+    const arr = buckets[bk];
+    if (!arr.length) return;
+    kids.push(pv2El('div', { class: 'pv2-grp', text: pv2T(lang, key) }));
+    arr.slice(0, 25).forEach((m) => {
+      const desc = pv2ShortDesc(m, lang);
+      const isOk = pv2IsReimb(m);
+      const priceText = typeof m.ppv === 'number' ? pv2Fmt(m.ppv, lang) : pv2T(lang, 'cmpNoBase');
+      let payEl = null;
+      if (showOrgPays && isOk && typeof m.ppv === 'number') {
+        const calc = pv2CalcMedRemb(ctx, m, m.ppv);
+        payEl = pv2El('small', { class: 'pv2-paie', text: orgShort + ' ' + payWord + ' ' + pv2Fmt(calc.remb, lang) });
+      }
+      kids.push(pv2El('button', {
+        type: 'button',
+        class: 'pv2-r',
+        onclick: () => onSelect(m),
+      }, [
+        pv2El('div', { style: 'min-width:0;flex:1;' }, [
+          pv2El('b', null, [pv2El('bdi', { dir: 'ltr', text: m.nom + (m.dosage ? ' · ' + desc.head : '') })]),
+          pv2El('small', null, [desc.pres, ' ', pv2StatusPill(isOk, lang)]),
+        ]),
+        pv2El('div', { class: 'pv2-r-price' }, [priceText, payEl]),
+      ]));
+    });
+  });
+
+  if (hiddenCount > 0) {
+    kids.push(pv2El('div', { class: 'pv2-aide', text: pv2T(lang, 'medHidden', { n: hiddenCount }) }));
+  }
+  kids.push(pv2El('div', { class: 'pv2-note', text: pv2T(lang, 'dateOfficial') }));
+  return pv2El('div', { class: 'pv2-drop' }, kids);
+}
+
+// === SCREEN 1: ACCUEIL ===
+function pv2ScreenHome(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  return pv2El('div', null, [
+    pv2El('div', { class: 'pv2-ti', style: 'font-size:25px;margin:10px 2px 14px;', text: pv2T(lang, 'homeQ') }),
+    pv2El('button', {
+      type: 'button',
+      class: 'pv2-big primary',
+      onclick: () => {
+        pv2.draft = { kind: 'ordonnance', lines: [] };
+        pv2.consAmount = 300;
+        pv2.medQuery = ''; pv2.medSelected = null; pv2.medQty = 1; pv2.medPaid = '';
+        pv2.labQuery = ''; pv2.labSelected = null; pv2.labPaid = '';
+        pv2.imgQuery = ''; pv2.imgSelected = null; pv2.imgPaid = '';
+        pv2.recapSource = 'draft';
+        ctx.navigate('cons');
+      },
+    }, [
+      pv2El('span', { html: PV2_SVG.receipt, 'aria-hidden': 'true' }),
+      pv2El('div', null, [
+        pv2El('b', { text: pv2T(lang, 'b1') }),
+        pv2El('small', { text: pv2T(lang, 'b1s') }),
+      ]),
+    ]),
+    pv2El('button', {
+      type: 'button',
+      class: 'pv2-big',
+      onclick: () => {
+        pv2.cmpQuery = '';
+        pv2.cmpSelected = null;
+        ctx.navigate('compare');
+      },
+    }, [
+      pv2El('span', { html: PV2_SVG.search, 'aria-hidden': 'true' }),
+      pv2El('div', null, [
+        pv2El('b', { text: pv2T(lang, 'b2') }),
+        pv2El('small', { text: pv2T(lang, 'b2s') }),
+      ]),
+    ]),
+  ]);
+}
+
+// === SCREEN 2A: CONSULTATION ===
+function pv2ScreenCons(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const prices = [150, 200, 250, 300, 350, 400];
+  const saveAndNext = () => {
+    // Replace existing cons line if user changed it
+    pv2.draft.lines = pv2.draft.lines.filter((l) => l.rub !== 'cons');
+    pv2.draft.lines.push({
+      rub: 'cons',
+      name: pv2T(lang, 'consName'),
+      paid: Math.max(0, Number(pv2.consAmount) || 0),
+      qty: 1,
+      tnr: 150,
+    });
+    ctx.navigate('med');
+  };
+
+  return pv2El('div', null, [
+    pv2El('div', { class: 'pv2-ti' }, [pv2SvgBox(PV2_SVG.cons), pv2T(lang, 'consTitle')]),
+    pv2El('div', { style: 'font-size:19px;font-weight:800;margin:4px 2px;', text: pv2T(lang, 'consSub') }),
+    pv2El('div', { class: 'pv2-aide', style: 'margin-top:0;', text: pv2T(lang, 'consAide') }),
+    pv2El('div', { class: 'pv2-grt' }, [
+      pv2El('button', {
+        type: 'button',
+        class: 'pv2-tu wide' + (pv2.consAmount === 0 ? ' active' : ''),
+        text: pv2T(lang, 'consCtrl'),
+        onclick: () => { pv2.consAmount = 0; ctx.rerender(); },
+      }),
+      ...prices.map((p) =>
+        pv2El('button', {
+          type: 'button',
+          class: 'pv2-tu price' + (pv2.consAmount === p ? ' active' : ''),
+          text: pv2Fmt(p, lang),
+          onclick: () => { pv2.consAmount = p; ctx.rerender(); },
+        })
+      ),
+    ]),
+    pv2El('button', {
+      type: 'button',
+      class: 'pv2-btn s',
+      text: pv2T(lang, 'consOther'),
+      onclick: () => pv2OpenManualModal(ctx, pv2T(lang, 'customPriceTitle'), null, pv2.consAmount, (_, v) => {
+        pv2.consAmount = v;
+        ctx.rerender();
+      }),
+    }),
+    !prices.includes(pv2.consAmount) && pv2.consAmount !== 0
+      ? pv2El('div', { class: 'pv2-sel', style: 'margin-top:10px;' }, [
+        pv2El('div', { class: 'pv2-sel-row' }, [
+          pv2El('span', { text: pv2T(lang, 'paidLabel') }),
+          pv2El('b', { text: pv2Fmt(pv2.consAmount, lang) }),
+        ]),
+      ])
+      : null,
+    pv2El('button', { type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'consDone'), onclick: saveAndNext }),
+  ]);
+}
+
+// === SCREENS 3A & 4A: MÉDICAMENTS (SANS GÉNÉRIQUES, PRIX PAYÉ SEUL) ===
+function pv2ScreenMed(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const wrap = pv2El('div');
+  const dosBox = pv2MonDossierBox(pv2.draft.lines, lang);
+  if (dosBox) wrap.appendChild(dosBox);
+
+  wrap.appendChild(pv2El('div', { class: 'pv2-ti' }, [pv2SvgBox(PV2_SVG.pill), pv2T(lang, 'medTitle')]));
+
+  if (!pv2.medSelected) {
+    // 3A: Search screen
+    const dropHolder = pv2El('div');
+    const inp = pv2El('input', {
+      type: 'search',
+      autocomplete: 'off',
+      placeholder: pv2T(lang, 'medPh'),
+      value: pv2.medQuery,
+      'aria-label': pv2T(lang, 'medPh'),
+    });
+    const chBox = pv2El('div', { class: 'pv2-ch' }, [
+      inp,
+      pv2.medQuery ? pv2El('button', {
+        type: 'button', class: 'pv2-ch-clear', text: '×',
+        onclick: () => { pv2.medQuery = ''; inp.value = ''; updateDrop(); inp.focus(); },
+      }) : null,
+    ]);
+    const hintEl = pv2El('div', { class: 'pv2-aide', text: pv2T(lang, 'medHint2') });
+    const updateDrop = () => {
+      const q = inp.value;
+      pv2.medQuery = q;
+      const d = pv2BuildMedDropdown(ctx, q, false, (m) => {
+        pv2.medSelected = m;
+        pv2.medQty = 1;
+        pv2.medPaid = typeof m.ppv === 'number' ? String(m.ppv) : '';
+        ctx.rerender();
+      });
+      chBox.classList.toggle('open', Boolean(d));
+      dropHolder.replaceChildren(d || '');
+      hintEl.style.display = q.trim().length < 2 ? '' : 'none';
+    };
+    inp.addEventListener('input', updateDrop);
+    wrap.appendChild(pv2El('div', { class: 'pv2-aide', style: 'margin-top:-2px;', text: pv2T(lang, 'medAide') }));
+    wrap.appendChild(chBox);
+    wrap.appendChild(dropHolder);
+    wrap.appendChild(hintEl);
+    updateDrop();
+
+    wrap.appendChild(pv2El('button', {
+      type: 'button',
+      class: 'pv2-btn link',
+      text: pv2T(lang, 'medManual'),
+      onclick: () => pv2OpenManualModal(ctx, pv2T(lang, 'medManual'), pv2T(lang, 'medManualName'), '', (nm, val) => {
+        pv2.draft.lines.push({ rub: 'med', name: nm, paid: val, qty: 1, medId: null });
+        pv2.medQuery = '';
+        ctx.rerender();
+      }),
+    }));
+    if (pv2.draft.lines.some((l) => l.rub === 'med')) {
+      wrap.appendChild(pv2El('button', {
+        type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'medDone'),
+        onclick: () => ctx.navigate('autre'),
+      }));
+    }
+    return wrap;
+  }
+
+  // 4A: Selected box — ONLY QTY & PRICE PAID (no generics, no reimbursement, no total!)
+  const m = pv2.medSelected;
+  const desc = pv2ShortDesc(m, lang);
+  const priceInp = pv2El('input', {
+    type: 'number', inputmode: 'decimal', min: '0', step: '0.01',
+    class: 'pv2-price-inp',
+    value: pv2.medPaid,
+    'aria-label': pv2T(lang, 'paidLabel'),
+    oninput: () => { pv2.medPaid = priceInp.value; },
+  });
+
+  const commitCurrent = () => {
+    const val = pv2ParseNum(priceInp.value);
+    if (Number.isNaN(val)) { pv2Toast(pv2T(lang, 'errPrice'), { type: 'error' }); return false; }
+    pv2.draft.lines.push({
+      rub: 'med',
+      name: m.nom + (m.dosage ? ' ' + m.dosage : ''),
+      paid: Math.round(val * 100) / 100,
+      qty: pv2.medQty,
+      medId: m.id,
+      tnr: typeof m.base === 'number' ? m.base : null,
+    });
+    return true;
+  };
+
+  wrap.appendChild(pv2El('button', {
+    type: 'button', class: 'pv2-ch', style: 'font-weight:700;cursor:pointer;justify-content:space-between;padding:8px 12px;',
+    onclick: () => { pv2.medSelected = null; ctx.rerender(); },
+  }, [pv2El('span', { style: 'min-width:0;flex:1;text-align:start;line-height:1.25;' }, [pv2El('bdi', { dir: 'ltr', text: m.nom + (m.dosage ? ' ' + desc.head : '') })]), pv2El('span', { class: 'pv2-ch-clear', text: '×' })]));
+
+  wrap.appendChild(pv2El('div', { class: 'pv2-sel' }, [
+    pv2El('div', { class: 'pv2-sel-title' }, [
+      m.nom + ' · ' + desc.head + ' · ' + desc.pres,
+      ' ',
+      pv2StatusPill(pv2IsReimb(m), lang),
+    ]),
+    pv2El('div', { class: 'pv2-sel-row' }, [
+      pv2El('span', { text: pv2T(lang, 'qtyLabel') }),
+      pv2El('div', { class: 'pv2-qty' }, [
+        pv2El('button', {
+          type: 'button', text: '−', 'aria-label': '-',
+          onclick: () => {
+            if (pv2.medQty > 1) {
+              pv2.medQty -= 1;
+              if (typeof m.ppv === 'number') pv2.medPaid = String(Math.round(m.ppv * pv2.medQty * 100) / 100);
+              ctx.rerender();
+            }
+          },
+        }),
+        pv2El('span', { text: String(pv2.medQty) }),
+        pv2El('button', {
+          type: 'button', text: '+', 'aria-label': '+',
+          onclick: () => {
+            pv2.medQty += 1;
+            if (typeof m.ppv === 'number') pv2.medPaid = String(Math.round(m.ppv * pv2.medQty * 100) / 100);
+            ctx.rerender();
+          },
+        }),
+      ]),
+    ]),
+    pv2El('div', { class: 'pv2-sel-row' }, [
+      pv2El('span', { text: pv2T(lang, 'paidLabel') }),
+      pv2El('div', { style: 'display:flex;align-items:center;gap:6px;' }, [priceInp, pv2El('b', { text: pv2T(lang, 'dh').trim() })]),
+    ]),
+  ]));
+
+  wrap.appendChild(pv2El('div', { class: 'pv2-note', text: pv2T(lang, 'dateOfficial') }));
+  wrap.appendChild(pv2El('button', {
+    type: 'button', class: 'pv2-btn s', text: pv2T(lang, 'medNext'),
+    onclick: () => {
+      if (!commitCurrent()) return;
+      pv2.medSelected = null;
+      pv2.medQuery = '';
+      pv2.medQty = 1;
+      pv2.medPaid = '';
+      ctx.rerender();
+    },
+  }));
+  wrap.appendChild(pv2El('button', {
+    type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'medDone'),
+    onclick: () => {
+      if (!commitCurrent()) return;
+      pv2.medSelected = null;
+      pv2.medQuery = '';
+      ctx.navigate('autre');
+    },
+  }));
+  wrap.appendChild(pv2El('button', {
+    type: 'button', class: 'pv2-btn link', text: pv2T(lang, 'medManual'),
+    onclick: () => pv2OpenManualModal(ctx, pv2T(lang, 'medManual'), pv2T(lang, 'medManualName'), '', (nm, val) => {
+      pv2.draft.lines.push({ rub: 'med', name: nm, paid: val, qty: 1, medId: null });
+      pv2.medSelected = null;
+      pv2.medQuery = '';
+      ctx.rerender();
+    }),
+  }));
+  return wrap;
+}
+
+// === SCREENS 5A & 7A: AUTRE CHOSE SUR CETTE ORDONNANCE ? ===
+function pv2ScreenAutre(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const doneRubs = new Set(pv2.draft.lines.map((l) => l.rub));
+  const options = [
+    ['lab', PV2_SVG.lab, pv2T(lang, 'labTitle')],
+    ['img', PV2_SVG.img, pv2T(lang, 'imgTitle')],
+    ['kine', PV2_SVG.kine, pv2T(lang, 'kineTitle')],
+  ].filter(([id]) => !doneRubs.has(id));
+
+  const wrap = pv2El('div');
+  const dosBox = pv2MonDossierBox(pv2.draft.lines, lang);
+  if (dosBox) wrap.appendChild(dosBox);
+
+  wrap.appendChild(pv2El('div', { class: 'pv2-ti', text: pv2T(lang, 'otherTitle') }));
+  wrap.appendChild(pv2El('div', { class: 'pv2-aide', style: 'margin-top:-4px;', text: pv2T(lang, 'otherSub') }));
+
+  if (options.length) {
+    wrap.appendChild(pv2El('div', { class: 'pv2-grt' }, options.map(([id, svg, label]) =>
+      pv2El('button', {
+        type: 'button', class: 'pv2-tu',
+        onclick: () => ctx.navigate(id),
+      }, [pv2El('span', { html: svg, 'aria-hidden': 'true' }), pv2El('span', { text: label })])
+    )));
+  }
+
+  wrap.appendChild(pv2El('button', {
+    type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'otherFinish'),
+    onclick: () => { pv2.recapSource = 'draft'; ctx.navigate('recap'); },
+  }));
+  return wrap;
+}
+
+// === SCREEN 6A: ANALYSES ===
+function pv2ScreenLab(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const wrap = pv2El('div');
+  const dosBox = pv2MonDossierBox(pv2.draft.lines, lang);
+  if (dosBox) wrap.appendChild(dosBox);
+  wrap.appendChild(pv2El('div', { class: 'pv2-ti' }, [pv2SvgBox(PV2_SVG.lab), pv2T(lang, 'labTitle')]));
+
+  if (!pv2.labSelected) {
+    const dropHolder = pv2El('div');
+    const inp = pv2El('input', {
+      type: 'search', autocomplete: 'off', placeholder: pv2T(lang, 'labPh'), value: pv2.labQuery,
+    });
+    const chBox = pv2El('div', { class: 'pv2-ch' }, [inp]);
+    const updateDrop = () => {
+      const q = inp.value;
+      pv2.labQuery = q;
+      if (q.trim().length < 2) {
+        chBox.classList.remove('open');
+        dropHolder.replaceChildren('');
+        return;
+      }
+      const hits = pv2SearchActs(ctx.actsByRubric.lab || [], q, { limit: 30 });
+      chBox.classList.add('open');
+      if (!hits.length) {
+        dropHolder.replaceChildren(pv2El('div', { class: 'pv2-drop' }, [pv2El('div', { class: 'pv2-aide', text: pv2T(lang, 'medNone', { q: q.trim() }) })]));
+        return;
+      }
+      dropHolder.replaceChildren(pv2El('div', { class: 'pv2-drop' }, hits.map((a) =>
+        pv2El('button', {
+          type: 'button', class: 'pv2-r',
+          onclick: () => {
+            pv2.labSelected = a;
+            pv2.labPaid = typeof a.tnr === 'number' ? String(Math.round(a.tnr * 100) / 100) : '';
+            ctx.rerender();
+          },
+        }, [
+          pv2El('div', null, [pv2El('b', { text: a.title }), a.sub ? pv2El('small', { text: a.sub }) : null]),
+          typeof a.tnr === 'number' ? pv2El('div', { class: 'pv2-r-price', text: pv2Fmt(a.tnr, lang) }) : null,
+        ])
+      )));
+    };
+    inp.addEventListener('input', updateDrop);
+    wrap.appendChild(pv2El('div', { class: 'pv2-aide', style: 'margin-top:-2px;', text: pv2T(lang, 'labAide') }));
+    wrap.appendChild(chBox);
+    wrap.appendChild(dropHolder);
+    updateDrop();
+    wrap.appendChild(pv2El('button', {
+      type: 'button', class: 'pv2-btn link', text: pv2T(lang, 'labManual'),
+      onclick: () => pv2OpenManualModal(ctx, pv2T(lang, 'labManual'), pv2T(lang, 'labPh'), '', (nm, val) => {
+        pv2.draft.lines.push({ rub: 'lab', name: nm, paid: val, qty: 1, tnr: null });
+        pv2.labQuery = '';
+        ctx.rerender();
+      }),
+    }));
+    if (pv2.draft.lines.some((l) => l.rub === 'lab')) {
+      wrap.appendChild(pv2El('button', { type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'labDone'), onclick: () => ctx.navigate('autre') }));
+    }
+    return wrap;
+  }
+
+  const a = pv2.labSelected;
+  const priceInp = pv2El('input', {
+    type: 'number', inputmode: 'decimal', min: '0', step: '0.01', class: 'pv2-price-inp', value: pv2.labPaid,
+    oninput: () => { pv2.labPaid = priceInp.value; },
+  });
+  const commit = () => {
+    const val = pv2ParseNum(priceInp.value);
+    if (Number.isNaN(val)) { pv2Toast(pv2T(lang, 'errPrice'), { type: 'error' }); return false; }
+    pv2.draft.lines.push({ rub: 'lab', name: a.title, paid: Math.round(val * 100) / 100, qty: 1, tnr: a.tnr || null });
+    return true;
+  };
+  wrap.appendChild(pv2El('button', { type: 'button', class: 'pv2-ch', style: 'justify-content:space-between;cursor:pointer;', onclick: () => { pv2.labSelected = null; ctx.rerender(); } }, [a.title, '×']));
+  wrap.appendChild(pv2El('div', { class: 'pv2-sel' }, [
+    pv2El('div', { class: 'pv2-sel-title', text: a.title + (a.sub ? ' · ' + a.sub : '') }),
+    pv2El('div', { class: 'pv2-sel-row' }, [
+      pv2El('span', { text: pv2T(lang, 'paidLabel') }),
+      pv2El('div', { style: 'display:flex;align-items:center;gap:6px;' }, [priceInp, pv2El('b', { text: pv2T(lang, 'dh').trim() })]),
+    ]),
+  ]));
+  wrap.appendChild(pv2El('button', { type: 'button', class: 'pv2-btn s', text: pv2T(lang, 'labNext'), onclick: () => { if (!commit()) return; pv2.labSelected = null; pv2.labQuery = ''; pv2.labPaid = ''; ctx.rerender(); } }));
+  wrap.appendChild(pv2El('button', { type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'labDone'), onclick: () => { if (!commit()) return; pv2.labSelected = null; pv2.labQuery = ''; ctx.navigate('autre'); } }));
+  return wrap;
+}
+
+// === SCREEN 9A: RADIO ET IMAGERIE ===
+function pv2ScreenImg(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const types = pv2T(lang, 'imgTypes');
+  const wrap = pv2El('div');
+  const dosBox = pv2MonDossierBox(pv2.draft.lines, lang);
+  if (dosBox) wrap.appendChild(dosBox);
+  wrap.appendChild(pv2El('div', { class: 'pv2-ti' }, [pv2SvgBox(PV2_SVG.img), pv2T(lang, 'imgTitle')]));
+  wrap.appendChild(pv2El('div', { class: 'pv2-aide', style: 'margin-top:-4px;', text: pv2T(lang, 'imgAide') }));
+  wrap.appendChild(pv2El('div', { class: 'pv2-grt' }, ['radio', 'echo', 'scanner', 'irm'].map((k) =>
+    pv2El('button', {
+      type: 'button', class: 'pv2-tu' + (pv2.imgType === k ? ' active' : ''), style: 'min-height:56px;',
+      text: types[k],
+      onclick: () => { pv2.imgType = k; pv2.imgSelected = null; pv2.imgQuery = ''; ctx.rerender(); },
+    })
+  )));
+
+  const examPool = (ctx.actsByRubric.img || []).filter((a) => a.raw?.f === pv2.imgType || (pv2.imgType === 'echo' && /echo/i.test(a.raw?.id || '')) || (pv2.imgType === 'scanner' && /tdm|scan/i.test(a.raw?.id || '')) || (pv2.imgType === 'irm' && /irm/i.test(a.raw?.id || '')));
+
+  if (!pv2.imgSelected) {
+    const dropHolder = pv2El('div');
+    const inp = pv2El('input', {
+      type: 'search', autocomplete: 'off', placeholder: pv2T(lang, 'imgPh'), value: pv2.imgQuery,
+    });
+    const chBox = pv2El('div', { class: 'pv2-ch' }, [inp]);
+    const updateDrop = () => {
+      const q = inp.value;
+      pv2.imgQuery = q;
+      if (q.trim().length < 2) { chBox.classList.remove('open'); dropHolder.replaceChildren(''); return; }
+      const hits = pv2SearchActs(examPool, q, { limit: 20 });
+      chBox.classList.add('open');
+      if (!hits.length) {
+        dropHolder.replaceChildren(pv2El('div', { class: 'pv2-drop' }, [pv2El('div', { class: 'pv2-aide', text: pv2T(lang, 'medNone', { q: q.trim() }) })]));
+        return;
+      }
+      dropHolder.replaceChildren(pv2El('div', { class: 'pv2-drop' }, hits.map((a) =>
+        pv2El('button', {
+          type: 'button', class: 'pv2-r',
+          onclick: () => {
+            pv2.imgSelected = a;
+            pv2.imgPaid = typeof a.tnr === 'number' ? String(Math.round(a.tnr * 100) / 100) : '';
+            ctx.rerender();
+          },
+        }, [pv2El('b', { text: a.title }), typeof a.tnr === 'number' ? pv2El('div', { class: 'pv2-r-price', text: pv2Fmt(a.tnr, lang) }) : null])
+      )));
+    };
+    inp.addEventListener('input', updateDrop);
+    wrap.appendChild(chBox);
+    wrap.appendChild(dropHolder);
+    updateDrop();
+    wrap.appendChild(pv2El('button', {
+      type: 'button', class: 'pv2-btn link', text: pv2T(lang, 'labManual'),
+      onclick: () => pv2OpenManualModal(ctx, types[pv2.imgType], pv2T(lang, 'imgPh'), '', (nm, val) => {
+        pv2.draft.lines.push({ rub: 'img', name: nm, paid: val, qty: 1, tnr: null });
+        pv2.imgQuery = '';
+        ctx.rerender();
+      }),
+    }));
+    if (pv2.draft.lines.some((l) => l.rub === 'img')) {
+      wrap.appendChild(pv2El('button', { type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'imgDone'), onclick: () => ctx.navigate('autre') }));
+    }
+    return wrap;
+  }
+
+  const a = pv2.imgSelected;
+  const priceInp = pv2El('input', {
+    type: 'number', inputmode: 'decimal', min: '0', step: '0.01', class: 'pv2-price-inp', value: pv2.imgPaid,
+    oninput: () => { pv2.imgPaid = priceInp.value; },
+  });
+  const commit = () => {
+    const val = pv2ParseNum(priceInp.value);
+    if (Number.isNaN(val)) { pv2Toast(pv2T(lang, 'errPrice'), { type: 'error' }); return false; }
+    pv2.draft.lines.push({ rub: 'img', name: a.title, paid: Math.round(val * 100) / 100, qty: 1, tnr: a.tnr || null });
+    return true;
+  };
+  wrap.appendChild(pv2El('div', { class: 'pv2-sel' }, [
+    pv2El('div', { class: 'pv2-sel-title', text: a.title }),
+    pv2El('div', { class: 'pv2-sel-row' }, [
+      pv2El('span', { text: pv2T(lang, 'paidLabel') }),
+      pv2El('div', { style: 'display:flex;align-items:center;gap:6px;' }, [priceInp, pv2El('b', { text: pv2T(lang, 'dh').trim() })]),
+    ]),
+  ]));
+  wrap.appendChild(pv2El('button', { type: 'button', class: 'pv2-btn s', text: pv2T(lang, 'imgNext'), onclick: () => { if (!commit()) return; pv2.imgSelected = null; pv2.imgQuery = ''; pv2.imgPaid = ''; ctx.rerender(); } }));
+  wrap.appendChild(pv2El('button', { type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'imgDone'), onclick: () => { if (!commit()) return; pv2.imgSelected = null; pv2.imgQuery = ''; ctx.navigate('autre'); } }));
+  return wrap;
+}
+
+// === SCREEN 10A: KINÉ ===
+function pv2ScreenKine(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const wrap = pv2El('div');
+  const dosBox = pv2MonDossierBox(pv2.draft.lines, lang);
+  if (dosBox) wrap.appendChild(dosBox);
+  wrap.appendChild(pv2El('div', { class: 'pv2-ti' }, [pv2SvgBox(PV2_SVG.kine), pv2T(lang, 'kineTitle')]));
+
+  const nameInp = pv2El('input', {
+    type: 'text', class: 'pv2-ch', style: 'padding:0 14px;font-size:17px;',
+    placeholder: pv2T(lang, 'kineNamePh'), value: pv2.kineName,
+    oninput: () => { pv2.kineName = nameInp.value; },
+  });
+  const totalSpan = pv2El('b', { style: 'font-size:19px;', text: pv2Fmt(pv2.kineSessions * pv2.kineUnit, lang) });
+  const unitInp = pv2El('input', {
+    type: 'number', inputmode: 'decimal', min: '0', step: '1', class: 'pv2-price-inp', value: String(pv2.kineUnit),
+    oninput: () => {
+      const v = pv2ParseNum(unitInp.value);
+      pv2.kineUnit = Number.isNaN(v) ? 0 : v;
+      totalSpan.textContent = pv2Fmt(pv2.kineSessions * pv2.kineUnit, lang);
+    },
+  });
+
+  wrap.appendChild(nameInp);
+  wrap.appendChild(pv2El('div', { class: 'pv2-sel' }, [
+    pv2El('div', { class: 'pv2-sel-row' }, [
+      pv2El('span', { text: pv2T(lang, 'kineSessions') }),
+      pv2El('div', { class: 'pv2-qty' }, [
+        pv2El('button', { type: 'button', text: '−', onclick: () => { if (pv2.kineSessions > 1) { pv2.kineSessions -= 1; ctx.rerender(); } } }),
+        pv2El('span', { text: String(pv2.kineSessions) }),
+        pv2El('button', { type: 'button', text: '+', onclick: () => { pv2.kineSessions += 1; ctx.rerender(); } }),
+      ]),
+    ]),
+    pv2El('div', { class: 'pv2-sel-row' }, [
+      pv2El('span', { text: pv2T(lang, 'kineUnit') }),
+      pv2El('div', { style: 'display:flex;align-items:center;gap:6px;' }, [unitInp, pv2El('b', { text: pv2T(lang, 'dh').trim() })]),
+    ]),
+    pv2El('div', { class: 'pv2-sel-row', style: 'border-top:1px solid var(--pv-line);margin-top:4px;padding-top:10px;' }, [
+      pv2El('span', { text: pv2T(lang, 'paidLabel') }),
+      totalSpan,
+    ]),
+  ]));
+
+  wrap.appendChild(pv2El('button', {
+    type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'kineDone'),
+    onclick: () => {
+      const total = Math.round(pv2.kineSessions * pv2.kineUnit * 100) / 100;
+      pv2.draft.lines.push({
+        rub: 'kine',
+        name: pv2.kineName.trim() || pv2T(lang, 'kineNameDef'),
+        paid: total,
+        qty: pv2.kineSessions,
+        tnr: null,
+      });
+      pv2.kineName = '';
+      ctx.navigate('autre');
+    },
+  }));
+  return wrap;
+}
+
+// === SCREENS 11–14: DOSSIERS À PART ===
+function pv2ScreenSeparate(ctx, kind) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  if (pv2.sepDraft.kind !== kind) pv2StartSep(kind);
+  const cfg = {
+    op: { title: 'opTitle', types: 'opTypes', next: 'opNext', ph: 'opPh', paid: 'opPaidLabel', ico: PV2_SVG.op, acts: ctx.actsByRubric.cli || [] },
+    dent: { title: 'dentTitle', types: 'dentTypes', next: 'dentNext', ph: 'dentPh', paid: 'paidLabel', ico: PV2_SVG.dent, acts: ctx.actsByRubric.dent || [] },
+    opt: { title: 'optTitle', types: 'optTypes', next: 'optNext', ph: 'optPh', paid: 'paidLabel', ico: PV2_SVG.opt, acts: ctx.actsByRubric.opt || [] },
+    app: { title: 'appTitle', types: 'appTypes', next: 'appNext', ph: 'appPh', paid: 'paidLabel', ico: PV2_SVG.app, acts: ctx.actsByRubric.app || [] },
+  }[kind];
+
+  const types = pv2T(lang, cfg.types);
+  const wrap = pv2El('div');
+  const dosBox = pv2MonDossierBox(pv2.sepDraft.lines, lang);
+  if (dosBox) wrap.appendChild(dosBox);
+
+  wrap.appendChild(pv2El('div', { class: 'pv2-ti' }, [pv2SvgBox(cfg.ico), pv2T(lang, cfg.title)]));
+  wrap.appendChild(pv2El('div', { class: 'pv2-aide', style: 'margin-top:-4px;', text: pv2T(lang, 'typeAide') }));
+  wrap.appendChild(pv2El('div', { class: 'pv2-grt' }, types.map((label, i) =>
+    pv2El('button', {
+      type: 'button',
+      class: 'pv2-tu' + (pv2.sepTypeIdx === i ? ' active' : ''),
+      style: 'min-height:56px;',
+      text: label,
+      onclick: () => { pv2.sepTypeIdx = i; ctx.rerender(); },
+    })
+  )));
+
+  const dropHolder = pv2El('div');
+  const nameInp = pv2El('input', {
+    type: 'text', autocomplete: 'off', placeholder: pv2T(lang, cfg.ph), value: pv2.sepQuery,
+  });
+  const chBox = pv2El('div', { class: 'pv2-ch' }, [nameInp]);
+  const updateDrop = () => {
+    const q = nameInp.value;
+    pv2.sepQuery = q;
+    if (q.trim().length < 2 || !cfg.acts.length) { chBox.classList.remove('open'); dropHolder.replaceChildren(''); return; }
+    const hits = pv2SearchActs(cfg.acts, q, { limit: 15 });
+    if (!hits.length) { chBox.classList.remove('open'); dropHolder.replaceChildren(''); return; }
+    chBox.classList.add('open');
+    dropHolder.replaceChildren(pv2El('div', { class: 'pv2-drop' }, hits.map((a) =>
+      pv2El('button', {
+        type: 'button', class: 'pv2-r',
+        onclick: () => {
+          pv2.sepSelected = a;
+          pv2.sepQuery = a.title;
+          nameInp.value = a.title;
+          if (!pv2.sepPaid && typeof a.tnr === 'number') pv2.sepPaid = String(Math.round(a.tnr));
+          chBox.classList.remove('open');
+          dropHolder.replaceChildren('');
+          ctx.rerender();
+        },
+      }, [pv2El('b', { text: a.title })])
+    )));
+  };
+  nameInp.addEventListener('input', updateDrop);
+  wrap.appendChild(chBox);
+  wrap.appendChild(dropHolder);
+
+  const priceInp = pv2El('input', {
+    type: 'number', inputmode: 'decimal', min: '0', step: '0.01', class: 'pv2-price-inp',
+    placeholder: '0', value: pv2.sepPaid,
+    oninput: () => { pv2.sepPaid = priceInp.value; },
+  });
+
+  wrap.appendChild(pv2El('div', { class: 'pv2-sel' }, [
+    pv2El('div', { class: 'pv2-sel-title', text: pv2.sepQuery.trim() || types[pv2.sepTypeIdx] || '' }),
+    pv2El('div', { class: 'pv2-sel-row' }, [
+      pv2El('span', { text: pv2T(lang, cfg.paid) }),
+      pv2El('div', { style: 'display:flex;align-items:center;gap:6px;' }, [priceInp, pv2El('b', { text: pv2T(lang, 'dh').trim() })]),
+    ]),
+  ]));
+
+  const commit = (allowEmptyIfHasLines) => {
+    const raw = priceInp.value.trim();
+    if (!raw && allowEmptyIfHasLines && pv2.sepDraft.lines.length > 0) return true;
+    const val = pv2ParseNum(raw);
+    if (!raw || Number.isNaN(val)) { pv2Toast(pv2T(lang, 'errPrice'), { type: 'error' }); return false; }
+    const nm = pv2.sepQuery.trim() || types[pv2.sepTypeIdx];
+    pv2.sepDraft.lines.push({
+      rub: kind,
+      name: nm,
+      paid: Math.round(val * 100) / 100,
+      qty: 1,
+      tnr: pv2.sepSelected?.tnr || null,
+    });
+    return true;
+  };
+
+  wrap.appendChild(pv2El('button', {
+    type: 'button', class: 'pv2-btn s', text: pv2T(lang, cfg.next),
+    onclick: () => {
+      if (!commit(false)) return;
+      pv2.sepQuery = ''; pv2.sepSelected = null; pv2.sepPaid = '';
+      ctx.rerender();
+    },
+  }));
+  wrap.appendChild(pv2El('button', {
+    type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'dosFinish'),
+    onclick: () => {
+      if (!commit(true)) return;
+      pv2.recapSource = 'sep';
+      ctx.navigate('recap');
+    },
+  }));
+  return wrap;
+}
+
+// === SCREEN 8A: RÉCAPITULATIF (PRIX PAYÉ SEUL — AUCUN REMBOURSEMENT NI TOTAL) ===
+function pv2ScreenRecap(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const activeDraft = pv2.recapSource === 'sep' ? pv2.sepDraft : pv2.draft;
+  const grouped = pv2SummaryLines(activeDraft.lines, lang);
+
+  if (!grouped.length) {
+    return pv2El('div', null, [
+      pv2El('div', { class: 'pv2-ti', text: pv2T(lang, 'recTitle') }),
+      pv2El('div', { class: 'pv2-empty', text: pv2T(lang, 'recEmpty') }),
+      pv2El('button', { type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'recBackHome'), onclick: () => ctx.navigate('sim') }),
+    ]);
+  }
+
+  return pv2El('div', null, [
+    pv2El('div', { class: 'pv2-ti', text: pv2T(lang, 'recTitle') }),
+    pv2El('div', { class: 'pv2-aide', style: 'margin-top:-6px;', text: pv2T(lang, 'recSub') }),
+    pv2El('div', { class: 'pv2-rl' }, grouped.map((g) =>
+      pv2El('div', { class: 'pv2-rl-row' }, [
+        pv2El('span', { class: 'pv2-rl-name', text: g.label }),
+        pv2El('b', { class: 'pv2-rl-price', text: pv2Fmt(g.paid, lang) }),
+      ])
+    )),
+    pv2El('div', { class: 'pv2-note', text: pv2T(lang, 'recNote') }),
+    pv2El('button', {
+      type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'recSave'),
+      onclick: async () => {
+        const titleRub = pv2.recapSource === 'sep'
+          ? pv2T(lang, 'rubLabels')[pv2.sepDraft.kind]
+          : pv2T(lang, 'dosTitle') + ' · ' + new Date().toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'fr-FR');
+        const created = await ctx.createDossier(titleRub);
+        if (!created) return;
+        const savedLines = activeDraft.lines.map((l) => ({
+          id: pv2NewId(),
+          rub: l.rub,
+          nom: l.name,
+          prixPaye: l.paid,
+          qty: l.qty || 1,
+          medId: l.medId || null,
+          tnr: l.tnr || null,
+        }));
+        await ctx.updateDossier({ ...created, nom: titleRub, lignes: savedLines });
+        if (pv2.recapSource === 'sep') pv2.sepDraft = { kind: pv2.sepDraft.kind, lines: [] };
+        else pv2.draft = { kind: 'ordonnance', lines: [] };
+        pv2Toast(pv2T(lang, 'recSavedToast'));
+        pv2.activeSavedId = created.id;
+        pv2.showEstInSaved = false;
+        ctx.navigate('dossiers');
+      },
+    }),
+    pv2El('button', {
+      type: 'button', class: 'pv2-btn s', text: pv2T(lang, 'recShare'),
+      onclick: () => pv2OpenShareModal(ctx, activeDraft.lines, pv2T(lang, 'recTitle')),
+    }),
+  ]);
+}
+
+// === SCREENS 2B & 3B: JE COMPARE AVANT D'ACHETER ===
+function pv2ScreenCompare(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const wrap = pv2El('div');
+  wrap.appendChild(pv2El('div', { class: 'pv2-ti' }, [pv2SvgBox(PV2_SVG.pill), pv2T(lang, 'cmpTitle')]));
+  wrap.appendChild(pv2El('div', { class: 'pv2-aide', style: 'margin-top:-6px;', text: pv2T(lang, 'cmpSub') }));
+
+  if (!pv2.cmpSelected) {
+    // 2B: Search with org reimbursement underneath each box
+    const dropHolder = pv2El('div');
+    const inp = pv2El('input', {
+      type: 'search', autocomplete: 'off', placeholder: pv2T(lang, 'medPh'), value: pv2.cmpQuery,
+    });
+    const chBox = pv2El('div', { class: 'pv2-ch' }, [
+      inp,
+      pv2.cmpQuery ? pv2El('button', {
+        type: 'button', class: 'pv2-ch-clear', text: '×',
+        onclick: () => { pv2.cmpQuery = ''; inp.value = ''; updateDrop(); inp.focus(); },
+      }) : null,
+    ]);
+    const hintEl = pv2El('div', { class: 'pv2-aide', text: pv2T(lang, 'medHint2') });
+    const updateDrop = () => {
+      const q = inp.value;
+      pv2.cmpQuery = q;
+      const d = pv2BuildMedDropdown(ctx, q, true, (m) => {
+        pv2.cmpSelected = m;
+        ctx.rerender();
+      });
+      chBox.classList.toggle('open', Boolean(d));
+      dropHolder.replaceChildren(d || '');
+      hintEl.style.display = q.trim().length < 2 ? '' : 'none';
+    };
+    inp.addEventListener('input', updateDrop);
+    wrap.appendChild(pv2El('div', { style: 'font-size:19px;font-weight:800;margin:8px 2px 6px;', text: pv2T(lang, 'cmpQ') }));
+    wrap.appendChild(chBox);
+    wrap.appendChild(dropHolder);
+    wrap.appendChild(hintEl);
+    updateDrop();
+    return wrap;
+  }
+
+  // 3B: Selected box (Reimbursed OR Not reimbursed)
+  const m = pv2.cmpSelected;
+  const desc = pv2ShortDesc(m, lang);
+  const isOk = pv2IsReimb(m);
+  const price = typeof m.ppv === 'number' ? m.ppv : null;
+  const calc = pv2CalcMedRemb(ctx, m, price);
+  const ratePct = Math.round(pv2Rate(ctx) * 100);
+
+  wrap.appendChild(pv2El('button', {
+    type: 'button', class: 'pv2-ch', style: 'justify-content:space-between;cursor:pointer;font-weight:700;padding:8px 12px;',
+    onclick: () => { pv2.cmpSelected = null; ctx.rerender(); },
+  }, [pv2El('span', { style: 'min-width:0;flex:1;text-align:start;line-height:1.25;' }, [pv2El('bdi', { dir: 'ltr', text: m.nom + (m.dosage ? ' ' + desc.head : '') })]), pv2El('span', { class: 'pv2-ch-clear', text: '×' })]));
+
+  // Chronic toggle (70% -> 90%)
+  wrap.appendChild(pv2El('label', { class: 'pv2-chronic' }, [
+    pv2El('input', {
+      type: 'checkbox', checked: pv2.chronic ? true : null,
+      onchange: (e) => { pv2.chronic = e.target.checked; ctx.rerender(); },
+    }),
+    pv2El('span', { text: pv2T(lang, 'cmpChronic') }),
+  ]));
+
+  // Box card (red border if NOT reimbursed)
+  wrap.appendChild(pv2El('div', { class: 'pv2-sel' + (isOk ? '' : ' danger') }, [
+    pv2El('div', { class: 'pv2-sel-title' }, [
+      m.nom + ' · ' + desc.head + ' · ' + desc.pres,
+      ' ',
+      pv2StatusPill(isOk, lang),
+    ]),
+    pv2El('div', { class: 'pv2-sel-row' }, [
+      pv2El('span', { text: pv2T(lang, 'cmpPharmacy') }),
+      pv2El('b', { text: price !== null ? pv2Fmt(price, lang) : pv2T(lang, 'cmpNoBase') }),
+    ]),
+    isOk ? pv2El('div', { class: 'pv2-sel-row ok' }, [
+      pv2El('span', { text: pv2T(lang, 'cmpRemb') + ' (' + ratePct + ' %)' }),
+      pv2El('b', { text: price !== null ? pv2Fmt(calc.remb, lang) : pv2T(lang, 'cmpNoBase') }),
+    ]) : null,
+  ]));
+
+  // Same group / same DCI+dosage alternatives
+  const sameGroup = m.groupe !== null && m.groupe !== undefined
+    ? ctx.catalogue.groupOf(m).filter((x) => x.id !== m.id && x.vente === 1)
+    : [];
+
+  if (!isOk) {
+    // Red alert + reimbursed boxes of same medication
+    wrap.appendChild(pv2El('div', { class: 'pv2-alerte' }, [
+      pv2El('b', { text: pv2T(lang, 'cmpAlertTitle') }),
+      pv2El('span', { text: pv2T(lang, 'cmpAlertBody') }),
+    ]));
+
+    let alts = sameGroup.filter((x) => pv2IsReimb(x) && typeof x.ppv === 'number');
+    if (!alts.length && m.dci && m.dosage) {
+      const ndci = pv2Norm(m.dci), ndos = pv2Norm(m.dosage);
+      alts = ctx.catalogue.meds.filter((x) => x.id !== m.id && x.vente === 1 && pv2IsReimb(x) && typeof x.ppv === 'number' && pv2Norm(x.dci) === ndci && pv2Norm(x.dosage) === ndos);
+    }
+    alts.sort((a, b) => a.ppv - b.ppv);
+
+    wrap.appendChild(pv2El('div', { class: 'pv2-gen' }, [
+      pv2El('div', { class: 'pv2-gt', text: '▾ ' + pv2T(lang, 'cmpAltsTitle') }),
+      ...(alts.length ? alts.slice(0, 12).map((alt) => {
+        const ac = pv2CalcMedRemb(ctx, alt, alt.ppv);
+        return pv2El('button', {
+          type: 'button', class: 'pv2-r', style: 'flex-direction:column;align-items:stretch;gap:6px;',
+          onclick: () => { pv2.cmpSelected = alt; ctx.rerender(); },
+        }, [
+          pv2El('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;' }, [
+            pv2El('b', { style: 'min-width:0;' }, [pv2El('bdi', { dir: 'ltr', text: alt.nom + (alt.dosage ? ' ' + alt.dosage : '') })]),
+            pv2El('span', { class: 'pv2-r-price', text: pv2Fmt(alt.ppv, lang) }),
+          ]),
+          pv2El('div', { style: 'display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;width:100%;' }, [
+            pv2El('small', { style: 'display:inline-flex;align-items:center;gap:4px;margin:0;white-space:nowrap;' }, [pv2StatusPill(true, lang), pv2El('span', { text: '· ' + pv2T(lang, 'cmpRateTxt', { r: ratePct }) })]),
+            pv2El('small', { class: 'pv2-paie', style: 'margin:0;', text: pv2T(lang, 'cmpRemb') + ' ' + pv2Fmt(ac.remb, lang) }),
+          ]),
+        ]);
+      }) : [pv2El('div', { class: 'pv2-aide', text: pv2T(lang, 'cmpNoAlt') })]),
+    ]));
+  } else {
+    // Reimbursed: show cheaper same-dose, same-box generics sorted lowest price first
+    const cheaper = sameGroup
+      .filter((x) => typeof x.ppv === 'number' && price !== null && x.ppv < price)
+      .sort((a, b) => a.ppv - b.ppv);
+    wrap.appendChild(pv2El('div', { class: 'pv2-gen' }, [
+      pv2El('div', { class: 'pv2-gt', text: '▾ ' + pv2T(lang, 'cmpGenTitle') }),
+      pv2El('div', { class: 'pv2-aide', style: 'margin:2px 2px 6px;', text: pv2T(lang, 'cmpGenSub') }),
+      ...(cheaper.length ? cheaper.slice(0, 12).map((g) => {
+        const eco = Math.round((price - g.ppv) * 100) / 100;
+        const gOk = pv2IsReimb(g);
+        const typeLbl = g.type === 'original' ? pv2T(lang, 'cmpOrig') : pv2T(lang, 'cmpGen');
+        return pv2El('button', {
+          type: 'button', class: 'pv2-r',
+          onclick: () => { pv2.cmpSelected = g; ctx.rerender(); },
+        }, [
+          pv2El('div', { style: 'min-width:0;flex:1;' }, [
+            pv2El('b', { text: g.nom }),
+            pv2El('small', null, [
+              typeLbl + ' ',
+              pv2StatusPill(gOk, lang),
+              pv2El('span', { style: 'display:block;color:var(--pv-ok);font-weight:700;margin-top:2px;', text: pv2T(lang, 'cmpEco') + ' ' + pv2Fmt(eco, lang) }),
+            ]),
+          ]),
+          pv2El('div', { class: 'pv2-r-price', text: pv2Fmt(g.ppv, lang) }),
+        ]);
+      }) : [pv2El('div', { class: 'pv2-aide', text: pv2T(lang, 'cmpNoCheaper') })]),
+    ]));
+  }
+
+  wrap.appendChild(pv2El('div', { class: 'pv2-note', text: pv2T(lang, 'dateOfficial') }));
+  wrap.appendChild(pv2El('button', { type: 'button', class: 'pv2-btn s', text: pv2T(lang, 'close'), onclick: () => { pv2.cmpSelected = null; ctx.rerender(); } }));
+  return wrap;
+}
+
+// === MES DOSSIERS (incl. Dossiers à part 11–14) ===
+function pv2ScreenDossiers(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const wrap = pv2El('div');
+
+  if (pv2.activeSavedId) {
+    const d = ctx.dossiers.find((x) => x.id === pv2.activeSavedId);
+    if (!d) { pv2.activeSavedId = null; }
+    else {
+      const normLines = (d.lignes || []).map((l) => ({
+        rub: l.rub || 'med',
+        name: l.nom || l.name || '',
+        paid: Number(l.prixPaye ?? l.paid ?? 0) || 0,
+        qty: l.qty || 1,
+        medId: l.medId || null,
+        tnr: l.tnr || null,
+      }));
+      const grouped = pv2SummaryLines(normLines, lang);
+      wrap.appendChild(pv2El('button', { type: 'button', class: 'pv2-btn link', style: 'justify-content:flex-start;padding-inline:0;', text: pv2T(lang, 'myDossiersBack'), onclick: () => { pv2.activeSavedId = null; ctx.rerender(); } }));
+      wrap.appendChild(pv2El('div', { class: 'pv2-ti', text: d.nom || pv2T(lang, 'dosTitle') }));
+      wrap.appendChild(pv2El('div', { class: 'pv2-rl' }, grouped.map((g) =>
+        pv2El('div', { class: 'pv2-rl-row' }, [
+          pv2El('span', { class: 'pv2-rl-name', text: g.label }),
+          pv2El('b', { class: 'pv2-rl-price', text: pv2Fmt(g.paid, lang) }),
+        ])
+      )));
+
+      wrap.appendChild(pv2El('button', {
+        type: 'button', class: 'pv2-btn s', text: pv2T(lang, 'myDossiersEst'),
+        onclick: () => { pv2.showEstInSaved = !pv2.showEstInSaved; ctx.rerender(); },
+      }));
+
+      if (pv2.showEstInSaved) {
+        const totalPaid = normLines.reduce((s, l) => s + l.paid, 0);
+        let totalRemb = 0;
+        let hasAnyRemb = false;
+        normLines.forEach((l) => {
+          const r = pv2CalcLineRemb(ctx, l);
+          if (r !== null) { totalRemb += r; hasAnyRemb = true; }
+        });
+        wrap.appendChild(pv2El('label', { class: 'pv2-chronic' }, [
+          pv2El('input', { type: 'checkbox', checked: pv2.chronic ? true : null, onchange: (e) => { pv2.chronic = e.target.checked; ctx.rerender(); } }),
+          pv2El('span', { text: pv2T(lang, 'cmpChronic') }),
+        ]));
+        wrap.appendChild(pv2El('div', { class: 'pv2-sel' }, [
+          pv2El('div', { class: 'pv2-sel-row' }, [pv2El('span', { text: pv2T(lang, 'myDossiersEstPay') }), pv2El('b', { text: pv2Fmt(totalPaid, lang) })]),
+          pv2El('div', { class: 'pv2-sel-row ok' }, [pv2El('span', { text: pv2T(lang, 'myDossiersEstRemb') }), pv2El('b', { text: hasAnyRemb ? pv2Fmt(Math.min(totalPaid, totalRemb), lang) : pv2T(lang, 'cmpNoBase') })]),
+        ]));
+      }
+
+      wrap.appendChild(pv2El('button', { type: 'button', class: 'pv2-btn p', text: pv2T(lang, 'recShare'), onclick: () => pv2OpenShareModal(ctx, normLines, d.nom) }));
+      wrap.appendChild(pv2El('button', {
+        type: 'button', class: 'pv2-btn link', style: 'color:var(--pv-no);', text: pv2T(lang, 'myDossiersDel'),
+        onclick: async () => { await ctx.deleteDossier(d.id); pv2.activeSavedId = null; ctx.rerender(); },
+      }));
+      return wrap;
+    }
+  }
+
+  wrap.appendChild(pv2El('div', { class: 'pv2-ti', text: pv2T(lang, 'myDossiersTitle') }));
+
+  if (pv2.draft.lines.length) {
+    wrap.appendChild(pv2El('button', {
+      type: 'button', class: 'pv2-btn p', style: 'margin-bottom:14px;',
+      text: pv2T(lang, 'myDossiersOpenDraft') + ' (' + pv2.draft.lines.length + ')',
+      onclick: () => ctx.navigate('autre'),
+    }));
+  }
+
+  const saved = [...ctx.dossiers].sort((a, b) => (b.maj || b.cree || 0) - (a.maj || a.cree || 0));
+  if (!saved.length) {
+    wrap.appendChild(pv2El('div', { class: 'pv2-empty', text: pv2T(lang, 'myDossiersEmpty') }));
+  } else {
+    saved.forEach((d) => {
+      const total = (d.lignes || []).reduce((s, l) => s + (Number(l.prixPaye ?? l.paid ?? 0) || 0), 0);
+      wrap.appendChild(pv2El('button', {
+        type: 'button', class: 'pv2-dos-card',
+        onclick: () => { pv2.activeSavedId = d.id; pv2.showEstInSaved = false; ctx.rerender(); },
+      }, [
+        pv2El('div', null, [
+          pv2El('b', { text: d.nom || pv2T(lang, 'dosTitle') }),
+          pv2El('small', { text: new Date(d.maj || d.cree || Date.now()).toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'fr-FR') }),
+        ]),
+        pv2El('b', { class: 'pv2-rl-price', text: pv2Fmt(total, lang) }),
+      ]));
+    });
+  }
+
+  // Separate dossiers (11-14)
+  wrap.appendChild(pv2El('div', { class: 'pv2-ti', style: 'font-size:19px;margin-top:22px;', text: pv2T(lang, 'sepTitle') }));
+  wrap.appendChild(pv2El('div', { class: 'pv2-aide', style: 'margin-top:-6px;', text: pv2T(lang, 'sepSub') }));
+  wrap.appendChild(pv2El('div', { class: 'pv2-grt' }, [
+    ['op', PV2_SVG.op, pv2T(lang, 'opTitle')],
+    ['dent', PV2_SVG.dent, pv2T(lang, 'dentTitle')],
+    ['opt', PV2_SVG.opt, pv2T(lang, 'optTitle')],
+    ['app', PV2_SVG.app, pv2T(lang, 'appTitle')],
+  ].map(([k, svg, label]) =>
+    pv2El('button', { type: 'button', class: 'pv2-tu', onclick: () => { pv2StartSep(k); ctx.navigate(k); } }, [
+      pv2El('span', { html: svg, 'aria-hidden': 'true' }), pv2El('span', { text: label }),
+    ])
+  )));
+  return wrap;
+}
+
+// === MON COMPTE ET ABONNEMENT ===
+function pv2ScreenAccount(ctx) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  const curOrg = ctx.meta.regime || 'cnss';
+  const assuInp = pv2El('input', {
+    type: 'number', min: '0', max: '100', class: 'pv2-price-inp',
+    value: String(ctx.meta.tauxAssurance ?? 80),
+    onchange: () => ctx.setMeta({ tauxAssurance: Math.min(100, Math.max(0, Number(assuInp.value) || 0)) }),
+  });
+
+  return pv2El('div', null, [
+    pv2El('div', { class: 'pv2-ti', text: pv2T(lang, 'accTitle') }),
+    pv2El('div', { class: 'pv2-sel' }, [
+      pv2El('div', { class: 'pv2-sel-title', text: pv2T(lang, 'accPlan') }),
+      pv2El('div', { class: 'pv2-aide', style: 'margin:0;', text: pv2T(lang, 'accPlanSub') }),
+    ]),
+    pv2El('button', { type: 'button', class: 'pv2-menu-item', onclick: () => pv2OpenOrgModal(ctx) }, [
+      pv2El('span', { text: pv2T(lang, 'mOrg', { o: pv2T(lang, 'orgNames')[curOrg] }) }),
+      pv2El('span', { text: '▾' }),
+    ]),
+    curOrg === 'assurance' ? pv2El('div', { class: 'pv2-sel' }, [
+      pv2El('div', { class: 'pv2-sel-row' }, [pv2El('span', { text: pv2T(lang, 'accAssuRate') }), assuInp]),
+    ]) : null,
+    pv2El('label', { class: 'pv2-chronic' }, [
+      pv2El('input', { type: 'checkbox', checked: pv2.chronic ? true : null, onchange: (e) => { pv2.chronic = e.target.checked; ctx.rerender(); } }),
+      pv2El('span', { text: pv2T(lang, 'cmpChronic') }),
+    ]),
+    pv2El('button', { type: 'button', class: 'pv2-menu-item', onclick: () => ctx.setMeta({ langue: lang === 'ar' ? 'fr' : 'ar' }) }, [
+      pv2El('span', { text: pv2T(lang, 'mLang') }),
+      pv2El('span', { text: pv2T(lang, 'langSwitch') }),
+    ]),
+    pv2El('a', { class: 'pv2-menu-item', href: 'https://wa.me/212717400333', target: '_blank', rel: 'noopener noreferrer' }, [
+      pv2El('span', { text: pv2T(lang, 'mHelp') }),
+      pv2El('span', { text: '↗' }),
+    ]),
+    pv2El('div', { class: 'pv2-note', text: pv2T(lang, 'accSrc', { d: ctx.ref.info.datePrix, g: ctx.ref.info.dateGuide }) }),
+    pv2El('button', {
+      type: 'button', class: 'pv2-btn link', style: 'color:var(--pv-no);margin-top:16px;',
+      text: pv2T(lang, 'accClear'),
+      onclick: async () => {
+        if (!confirm(pv2T(lang, 'accClearConfirm'))) return;
+        await pv2WipeAll();
+        pv2.draft = { kind: 'ordonnance', lines: [] };
+        pv2.sepDraft = { kind: 'op', lines: [] };
+        ctx.onAfterWipe();
+        pv2Toast(pv2T(lang, 'accCleared'));
+      },
+    }),
+  ]);
+}
+
+function pv2RenderApp(ctx, page) {
+  const lang = ctx.lang === 'ar' ? 'ar' : 'fr';
+  document.body.classList.add('pv2-body');
+  document.documentElement.dataset.theme = 'emeraude';
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = lang;
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute('content', '#0F6B4F');
+
+  const curOrg = pv2T(lang, 'orgShort')[ctx.meta.regime || 'cnss'] || 'CNSS';
+
+  const header = pv2El('header', { class: 'pv2-header no-print' }, [
+    pv2El('button', { type: 'button', class: 'pv2-menu-btn', text: '☰', 'aria-label': pv2T(lang, 'menuTitle'), onclick: () => { pv2.menuOpen = true; ctx.rerender(); } }),
+    pv2El('button', { type: 'button', class: 'pv2-logo', text: 'T', 'aria-label': pv2T(lang, 'app'), onclick: () => ctx.navigate('sim') }),
+    pv2El('div', { class: 'pv2-brand-wrap' }, [
+      pv2El('button', { type: 'button', class: 'pv2-brand notranslate', translate: 'no', text: pv2T(lang, 'app'), onclick: () => ctx.navigate('sim') }),
+      pv2El('button', { type: 'button', class: 'pv2-org-btn', text: curOrg + ' ▾', onclick: () => pv2OpenOrgModal(ctx) }),
+    ]),
+    pv2El('button', { type: 'button', class: 'pv2-lang-btn notranslate', translate: 'no', text: pv2T(lang, 'langSwitch'), onclick: () => ctx.setMeta({ langue: lang === 'ar' ? 'fr' : 'ar' }) }),
+  ]);
+
+  let content;
+  if (page === 'cons') content = pv2ScreenCons(ctx);
+  else if (page === 'med') content = pv2ScreenMed(ctx);
+  else if (page === 'autre') content = pv2ScreenAutre(ctx);
+  else if (page === 'lab') content = pv2ScreenLab(ctx);
+  else if (page === 'img') content = pv2ScreenImg(ctx);
+  else if (page === 'kine') content = pv2ScreenKine(ctx);
+  else if (page === 'recap') content = pv2ScreenRecap(ctx);
+  else if (page === 'op' || page === 'dent' || page === 'opt' || page === 'app') content = pv2ScreenSeparate(ctx, page);
+  else if (page === 'compare') content = pv2ScreenCompare(ctx);
+  else if (page === 'dossiers' || page === 'dossier') content = pv2ScreenDossiers(ctx);
+  else if (page === 'account' || page === 'settings') content = pv2ScreenAccount(ctx);
+  else content = pv2ScreenHome(ctx);
+
+  const navActive = page === 'sim' ? 'home' : (page === 'account' || page === 'settings' ? 'account' : 'dossier');
+  const nav = pv2El('nav', { class: 'pv2-nav no-print', 'aria-label': 'Navigation' }, [
+    pv2El('button', { type: 'button', class: navActive === 'home' ? 'on' : '', onclick: () => ctx.navigate('sim') }, [pv2El('b', { text: '⌂' }), pv2El('span', { text: pv2T(lang, 'navHome') })]),
+    pv2El('button', { type: 'button', class: navActive === 'dossier' ? 'on' : '', onclick: () => { pv2.activeSavedId = null; ctx.navigate('dossiers'); } }, [pv2El('b', { text: '▤' }), pv2El('span', { text: pv2T(lang, 'navDossier') })]),
+    pv2El('button', { type: 'button', class: navActive === 'account' ? 'on' : '', onclick: () => ctx.navigate('account') }, [pv2El('b', { text: '○' }), pv2El('span', { text: pv2T(lang, 'navAccount') })]),
+  ]);
+
+  const shell = document.getElementById('app-shell');
+  const children = [header, pv2El('main', { id: 'main-content', class: 'pv2-main' }, [content]), nav];
+  if (pv2.menuOpen) children.push(pv2RenderDrawer(ctx));
+  shell.replaceChildren(pv2El('div', { class: 'pv2-root', dir: lang === 'ar' ? 'rtl' : 'ltr' }, children));
+}
+/* === PATIENT V2 END === */
+
 function render() {
   const shell = document.getElementById('app-shell');
   if (!shell || !state.ref) return;
@@ -5983,6 +8457,13 @@ function render() {
     },
   };
 
+  // PV2_DISPATCH_START
+  if (page !== 'medecin') {
+    pv2RenderApp(ctx, page);
+    return;
+  }
+  document.body.classList.remove('pv2-body');
+  // PV2_DISPATCH_END
   let view;
   if (page === 'sim') view = renderSimulator(ctx);
   else if (page === 'dossiers') view = renderDossiersList(ctx);
